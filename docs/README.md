@@ -1,0 +1,14 @@
+# AuthLint Documentation
+
+This directory contains user-facing documentation that is too detailed for the root README.
+
+## Planned documentation
+
+- `getting-started.md` — installation and first validation
+- `configuration.md` — configuration reference and secure defaults
+- `rules.md` — rule catalog, severity, examples, and remediation
+- `output.md` — terminal and JSON contracts
+- `ci.md` — CI usage and exit-code behavior
+- `security-model.md` — trust boundaries, network access, and key handling
+
+Documentation should be added with the feature it explains. A feature is not complete until its behavior, examples, and failure modes are documented.

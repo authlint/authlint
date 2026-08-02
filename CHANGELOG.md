@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to AuthLint will be documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
+
+## [Unreleased]
+
+### Added
+
+- Initial project foundation and v0.1 scope documentation.
+- Initial JSON configuration, finding, input, output, and exit-code contracts.
+- JWT validation foundation with algorithm policy and JWKS loading.
+- Initial `authlint` CLI and example configuration.
