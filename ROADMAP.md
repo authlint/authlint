@@ -2,7 +2,7 @@
 
 The roadmap is directional. Adoption, feedback, and security research may change sequencing.
 
-## v0.1 — JWT validation
+## v0.1 — JWT validation — released as v0.1.0
 
 - JWT string and file inputs
 - Configuration-driven issuer, audience, JWKS, algorithm, and clock-skew policy

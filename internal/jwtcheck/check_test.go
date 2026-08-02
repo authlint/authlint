@@ -91,6 +91,60 @@ func TestValidateReportsExcessiveClockSkew(t *testing.T) {
 	}
 }
 
+func TestValidateReportsExpiredToken(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := signedToken(t, key, jwt.MapClaims{"exp": time.Now().Add(-time.Hour).Unix()})
+	findings, err := Validate(token, config.Config{JWKSFile: writeJWKS(t, key)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 1 || findings[0].RuleID != "JWT007" {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
+func TestValidateReportsInvalidIssuer(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := signedToken(t, key, jwt.MapClaims{"iss": "wrong", "exp": time.Now().Add(time.Hour).Unix()})
+	findings, err := Validate(token, config.Config{Issuer: "expected", JWKSFile: writeJWKS(t, key)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 1 || findings[0].RuleID != "JWT008" {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
+func TestValidateReportsInvalidAudience(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := signedToken(t, key, jwt.MapClaims{"aud": "wrong", "exp": time.Now().Add(time.Hour).Unix()})
+	findings, err := Validate(token, config.Config{Audiences: []string{"expected"}, JWKSFile: writeJWKS(t, key)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 1 || findings[0].RuleID != "JWT009" {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
+func signedToken(t *testing.T, key *rsa.PrivateKey, claims jwt.MapClaims) string {
+	t.Helper()
+	token, err := jwt.NewWithClaims(jwt.SigningMethodRS256, claims).SignedString(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return token
+}
+
 func writeJWKS(t *testing.T, key *rsa.PrivateKey) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "jwks.json")

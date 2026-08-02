@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify
+        run: |
+          test -z "$(gofmt -l .)"
+          go test ./...
+          go vet ./...
+
+      - name: Build release archives
+        env:
+          VERSION: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for target in darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
+            GOOS="${target%/*}"
+            GOARCH="${target#*/}"
+            suffix=""
+            if [ "$GOOS" = "windows" ]; then suffix=".exe"; fi
+            name="authlint_${VERSION}_${GOOS}_${GOARCH}"
+            tmp="dist/${name}"
+            GOOS="$GOOS" GOARCH="$GOARCH" go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o "${tmp}${suffix}" ./cmd/authlint
+            if [ "$GOOS" = "windows" ]; then
+              (cd dist && zip -q "${name}.zip" "${name}.exe")
+              rm "${tmp}.exe"
+            else
+              tar -C dist -czf "dist/${name}.tar.gz" "${name}"
+              rm "$tmp"
+            fi
+          done
+          (cd dist && sha256sum * > checksums.txt)
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/* --title "AuthLint ${{ github.ref_name }}" --generate-notes

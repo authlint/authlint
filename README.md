@@ -12,7 +12,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint is in early development. The repository contains the project foundation and an initial v0.1 validator prototype. It is not a production release yet.
+AuthLint is in early development. The repository contains the project foundation and the initial v0.1.0 validator release.
 
 ## v0.1 scope
 
