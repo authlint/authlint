@@ -13,3 +13,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - JWT validation foundation with algorithm policy and JWKS loading.
 - Initial `authlint` CLI and example configuration.
 - Initial v0.1 rule catalog and configuration documentation.
+- Repository CI for formatting, tests, vet, and CLI builds.
+- CLI behavior tests covering exit codes and JSON output.
