@@ -12,3 +12,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Initial JSON configuration, finding, input, output, and exit-code contracts.
 - JWT validation foundation with algorithm policy and JWKS loading.
 - Initial `authlint` CLI and example configuration.
+- Initial v0.1 rule catalog and configuration documentation.

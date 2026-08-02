@@ -1,0 +1,12 @@
+{
+  "issuer": "https://issuer.example",
+  "audiences": ["my-service"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256", "ES256"],
+  "required": {
+    "exp": true,
+    "iss": true,
+    "aud": true
+  },
+  "clock_skew_seconds": 30
+}

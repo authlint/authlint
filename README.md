@@ -47,7 +47,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Current status
 
-The initial validation implementation is being developed locally and is not part of the foundation push. Interfaces, configuration, rule IDs, and output contracts may still change during this foundation phase.
+The initial validation implementation is now available locally. Interfaces, configuration, rule IDs, and output contracts may still change before the first implementation release.
 
 ## Try the CLI
 
