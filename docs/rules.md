@@ -14,5 +14,8 @@ Rule IDs are part of AuthLint's diagnostic contract and must remain stable once 
 | JWT008 | Invalid issuer | Failure |
 | JWT009 | Invalid audience | Failure |
 | JWT010 | Missing expiration claim | Warning, or failure when required |
+| JWT011 | Excessive clock skew | Warning |
 
 Every finding must explain what is wrong, why it matters, and how to remediate it. Advanced attacks such as algorithm confusion, JKU abuse, and key injection are not claimed to be covered by v0.1.
+
+AuthLint warns when configured clock skew exceeds 300 seconds. This threshold is intentionally conservative: clock synchronization should be fixed rather than compensating with a large validation window.

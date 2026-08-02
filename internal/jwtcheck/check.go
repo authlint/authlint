@@ -23,6 +23,8 @@ import (
 
 var defaultAlgorithms = []string{"RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"}
 
+const maxClockSkew = 5 * time.Minute
+
 type jwkSet struct {
 	Keys []jwk `json:"keys"`
 }
@@ -42,6 +44,9 @@ type jwk struct {
 // Validate checks a JWT and returns actionable findings. A returned error is
 // reserved for invalid AuthLint configuration or unavailable key material.
 func Validate(tokenString string, cfg config.Config) ([]finding.Finding, error) {
+	if time.Duration(cfg.ClockSkewSec)*time.Second > maxClockSkew {
+		return []finding.Finding{warning("JWT011", "Excessive clock skew", fmt.Sprintf("The configured clock skew is %d seconds.", cfg.ClockSkewSec), "A large clock tolerance can extend token validity beyond the intended lifetime.", "Keep clock skew at or below 300 seconds and synchronize system clocks instead.")}, nil
+	}
 	algorithms := cfg.AllowedAlgs
 	if len(algorithms) == 0 {
 		algorithms = defaultAlgorithms

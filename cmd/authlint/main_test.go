@@ -20,6 +20,16 @@ func TestRunRequiresExactlyOneTokenInput(t *testing.T) {
 	}
 }
 
+func TestRunPrintsVersion(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"--version"}, &stdout, &stderr); code != exitcode.Success {
+		t.Fatalf("got exit code %d", code)
+	}
+	if strings.TrimSpace(stdout.String()) != version {
+		t.Fatalf("got version %q", stdout.String())
+	}
+}
+
 func TestRunRendersJSONAndReturnsFailure(t *testing.T) {
 	dir := t.TempDir()
 	configPath := filepath.Join(dir, "config.json")

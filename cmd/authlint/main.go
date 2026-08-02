@@ -14,6 +14,8 @@ import (
 	"github.com/authlint/authlint/internal/output"
 )
 
+var version = "dev"
+
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
@@ -25,8 +27,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 	tokenFile := flags.String("token-file", "", "file containing a JWT to validate")
 	configFile := flags.String("config", "", "JSON validation configuration")
 	jsonOutput := flags.Bool("json", false, "emit JSON findings")
+	showVersion := flags.Bool("version", false, "print the AuthLint version")
 	if err := flags.Parse(args); err != nil {
 		return exitcode.ConfigurationError
+	}
+	if *showVersion {
+		fmt.Fprintln(stdout, version)
+		return exitcode.Success
 	}
 	if (*token == "" && *tokenFile == "") || (*token != "" && *tokenFile != "") {
 		fmt.Fprintln(stderr, "error: provide exactly one of --token or --token-file")

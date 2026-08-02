@@ -19,3 +19,9 @@ bin/authlint --token "$JWT" --config ./authlint.json --json
 ```
 
 AuthLint returns `0` for success, `1` for warnings, `2` for validation failures, and `3` for configuration or runtime errors.
+
+Print the current build version with:
+
+```sh
+bin/authlint --version
+```

@@ -81,6 +81,16 @@ func TestValidateReportsMissingExpirationAsWarning(t *testing.T) {
 	}
 }
 
+func TestValidateReportsExcessiveClockSkew(t *testing.T) {
+	findings, err := Validate("not-used", config.Config{ClockSkewSec: 301})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 1 || findings[0].RuleID != "JWT011" || findings[0].Severity != finding.SeverityWarning {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
 func writeJWKS(t *testing.T, key *rsa.PrivateKey) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "jwks.json")
