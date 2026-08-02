@@ -8,7 +8,7 @@ AuthLint releases are tag-driven and use GitHub's public-repository Actions work
 2. Review the changelog, rule catalog, configuration reference, and security model.
 3. Run `go test ./...`, `go vet ./...`, and `test -z "$(gofmt -l .)"` locally.
 4. Update the changelog from `Unreleased` to the release version.
-5. Create and push an annotated tag, for example `git tag -a v0.1.0 -m "AuthLint v0.1.0"`.
+5. Create and push an annotated tag, for example `git tag -a v0.1.1 -m "AuthLint v0.1.1"`.
 6. Confirm the GitHub release contains archives and `checksums.txt`.
 
 Do not publish a release containing real tokens, private keys, credentials, or sensitive test fixtures.

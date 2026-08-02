@@ -1,6 +1,8 @@
 package jwtcheck
 
 import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
 	"crypto/rand"
 	"crypto/rsa"
 	"encoding/base64"
@@ -40,6 +42,70 @@ func TestValidateSignedRS256Token(t *testing.T) {
 	}
 
 	findings, err := Validate(token, config.Config{Issuer: "https://issuer.example", Audiences: []string{"authlint"}, JWKSFile: jwksPath, Required: config.RequiredClaims{Expiration: true}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 0 {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
+func TestValidateSignedES256Token(t *testing.T) {
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token, err := jwt.NewWithClaims(jwt.SigningMethodES256, jwt.MapClaims{
+		"iss": "https://issuer.example",
+		"aud": "authlint",
+		"exp": time.Now().Add(time.Hour).Unix(),
+	}).SignedString(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	jwksPath := writeECJWKS(t, key)
+	findings, err := Validate(token, config.Config{
+		Issuer:      "https://issuer.example",
+		Audiences:   []string{"authlint"},
+		JWKSFile:    jwksPath,
+		AllowedAlgs: []string{"ES256"},
+		Required:    config.RequiredClaims{Expiration: true},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 0 {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
+func TestValidateSelectsKeyByKID(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
+		"iss": "https://issuer.example",
+		"aud": "authlint",
+		"exp": time.Now().Add(time.Hour).Unix(),
+	})
+	token.Header["kid"] = "current"
+	tokenString, err := token.SignedString(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	jwksPath := filepath.Join(t.TempDir(), "jwks.json")
+	writeRSAJWKS(t, jwksPath, map[string]*rsa.PublicKey{
+		"old":     &key.PublicKey,
+		"current": &key.PublicKey,
+	})
+	findings, err := Validate(tokenString, config.Config{
+		Issuer:    "https://issuer.example",
+		Audiences: []string{"authlint"},
+		JWKSFile:  jwksPath,
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -148,9 +214,43 @@ func signedToken(t *testing.T, key *rsa.PrivateKey, claims jwt.MapClaims) string
 func writeJWKS(t *testing.T, key *rsa.PrivateKey) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "jwks.json")
-	n := base64.RawURLEncoding.EncodeToString(key.PublicKey.N.Bytes())
-	e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.PublicKey.E)).Bytes())
-	data, _ := json.Marshal(map[string]any{"keys": []map[string]string{{"kty": "RSA", "kid": "", "n": n, "e": e}}})
+	writeRSAJWKS(t, path, map[string]*rsa.PublicKey{"": &key.PublicKey})
+	return path
+}
+
+func writeRSAJWKS(t *testing.T, path string, keys map[string]*rsa.PublicKey) {
+	t.Helper()
+	entries := make([]map[string]string, 0, len(keys))
+	for kid, key := range keys {
+		entries = append(entries, map[string]string{
+			"kty": "RSA",
+			"kid": kid,
+			"n":   base64.RawURLEncoding.EncodeToString(key.N.Bytes()),
+			"e":   base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes()),
+		})
+	}
+	data, err := json.Marshal(map[string]any{"keys": entries})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func writeECJWKS(t *testing.T, key *ecdsa.PrivateKey) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "jwks.json")
+	data, err := json.Marshal(map[string]any{"keys": []map[string]string{{
+		"kty": "EC",
+		"kid": "",
+		"crv": "P-256",
+		"x":   base64.RawURLEncoding.EncodeToString(key.PublicKey.X.Bytes()),
+		"y":   base64.RawURLEncoding.EncodeToString(key.PublicKey.Y.Bytes()),
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(path, data, 0600); err != nil {
 		t.Fatal(err)
 	}

@@ -12,11 +12,11 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint is in early development. The repository contains the project foundation and the initial v0.1.0 validator release.
+AuthLint v0.1.0 is the first public validator release.
 
 ## v0.1 scope
 
-The initial CLI will validate JWTs supplied as:
+The CLI validates JWTs supplied as:
 
 - a JWT string;
 - a local JWT file; or
@@ -45,13 +45,9 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 - [`.ai/`](.ai/) — context for maintainers and coding agents
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to propose and make changes
 
-## Current status
-
-The initial validation implementation is now available locally. Interfaces, configuration, rule IDs, and output contracts may still change before the first implementation release.
-
 ## Try the CLI
 
-Build AuthLint from the repository:
+Download a prebuilt binary from the [v0.1.0 release](https://github.com/authlint/authlint/releases/tag/v0.1.0), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -68,6 +64,24 @@ Use `--json` for machine-readable findings:
 ```sh
 bin/authlint --token "$JWT" --config ./authlint.json --json
 ```
+
+AuthLint needs the public JWKS published by the JWT issuer. Save that JWKS as
+`jwks.json` and reference it from your configuration. A minimal policy looks
+like this:
+
+```json
+{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["my-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256"],
+  "required": {"exp": true, "iss": true, "aud": true},
+  "clock_skew_seconds": 30
+}
+```
+
+See [Getting Started](docs/getting-started.md) for the complete workflow and
+[Configuration](docs/configuration.md) for all policy fields.
 
 Exit codes are stable for CI: `0` means success, `1` warnings, `2` validation failures, and `3` invalid configuration or runtime errors.
 

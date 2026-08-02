@@ -1,5 +1,16 @@
 # Getting Started
 
+AuthLint is a local CLI. It does not need an account, hosted service, or
+application framework integration.
+
+## Install
+
+Download the archive for your operating system from the [latest GitHub
+release](https://github.com/authlint/authlint/releases), verify it with
+`checksums.txt`, and place the `authlint` binary on your `PATH`.
+
+For a source build:
+
 Build AuthLint from source:
 
 ```sh
@@ -25,3 +36,42 @@ Print the current build version with:
 ```sh
 bin/authlint --version
 ```
+
+## Validate a real token
+
+You need three inputs:
+
+1. A JWT issued by your identity provider.
+2. The provider's public JWKS document. Never provide a private signing key.
+3. An AuthLint JSON policy that names the expected issuer, audience, key set,
+   algorithms, and required claims.
+
+Save the JWT as `token.jwt` and the public key set as `jwks.json`. Then create
+`authlint.json`:
+
+```json
+{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["my-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256", "ES256"],
+  "required": {"exp": true, "iss": true, "aud": true},
+  "clock_skew_seconds": 30
+}
+```
+
+Run the check:
+
+```sh
+bin/authlint --token-file ./token.jwt --config ./authlint.json
+```
+
+For CI, pass the token through an existing secret mechanism and use JSON
+output:
+
+```sh
+bin/authlint --token "$JWT" --config ./authlint.json --json
+```
+
+AuthLint does not print the token or key material. Do not commit tokens,
+private keys, or credentials to a repository.

@@ -17,6 +17,7 @@ The roadmap is directional. Adoption, feedback, and security research may change
 
 - Rule stability and false-positive reduction
 - Installation and release packages
+- Provider compatibility fixtures and integration tests
 - Configuration ergonomics
 - Improved diagnostics and documentation
 - Security review of key and network handling
