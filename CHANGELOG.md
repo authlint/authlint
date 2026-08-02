@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Release-oriented installation and real-token getting-started guidance.
 - CI usage guidance for secret-safe JSON validation.
 - Integration coverage for ES256 tokens and JWKS key selection during rotation.
+- Provider-shaped JWKS metadata coverage for RSA and EC verification.
 
 ### Changed
 

@@ -18,16 +18,18 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-func TestValidateSignedRS256Token(t *testing.T) {
+func TestValidateProviderShapedRS256Token(t *testing.T) {
 	key, err := rsa.GenerateKey(rand.Reader, 2048)
 	if err != nil {
 		t.Fatal(err)
 	}
-	token, err := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
+	token := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
 		"iss": "https://issuer.example",
 		"aud": "authlint",
 		"exp": time.Now().Add(time.Hour).Unix(),
-	}).SignedString(key)
+	})
+	token.Header["kid"] = "provider-key-1"
+	tokenString, err := token.SignedString(key)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -36,12 +38,14 @@ func TestValidateSignedRS256Token(t *testing.T) {
 	jwksPath := filepath.Join(dir, "jwks.json")
 	n := base64.RawURLEncoding.EncodeToString(key.PublicKey.N.Bytes())
 	e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.PublicKey.E)).Bytes())
-	data, _ := json.Marshal(map[string]any{"keys": []map[string]string{{"kty": "RSA", "kid": "", "n": n, "e": e}}})
+	data, _ := json.Marshal(map[string]any{"keys": []map[string]string{{
+		"kty": "RSA", "kid": "provider-key-1", "alg": "RS256", "use": "sig", "n": n, "e": e,
+	}}})
 	if err := os.WriteFile(jwksPath, data, 0600); err != nil {
 		t.Fatal(err)
 	}
 
-	findings, err := Validate(token, config.Config{Issuer: "https://issuer.example", Audiences: []string{"authlint"}, JWKSFile: jwksPath, Required: config.RequiredClaims{Expiration: true}})
+	findings, err := Validate(tokenString, config.Config{Issuer: "https://issuer.example", Audiences: []string{"authlint"}, JWKSFile: jwksPath, Required: config.RequiredClaims{Expiration: true}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -225,6 +229,8 @@ func writeRSAJWKS(t *testing.T, path string, keys map[string]*rsa.PublicKey) {
 		entries = append(entries, map[string]string{
 			"kty": "RSA",
 			"kid": kid,
+			"alg": "RS256",
+			"use": "sig",
 			"n":   base64.RawURLEncoding.EncodeToString(key.N.Bytes()),
 			"e":   base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes()),
 		})
@@ -244,6 +250,8 @@ func writeECJWKS(t *testing.T, key *ecdsa.PrivateKey) string {
 	data, err := json.Marshal(map[string]any{"keys": []map[string]string{{
 		"kty": "EC",
 		"kid": "",
+		"alg": "ES256",
+		"use": "sig",
 		"crv": "P-256",
 		"x":   base64.RawURLEncoding.EncodeToString(key.PublicKey.X.Bytes()),
 		"y":   base64.RawURLEncoding.EncodeToString(key.PublicKey.Y.Bytes()),
