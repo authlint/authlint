@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/authlint/authlint/internal/config"
 	"github.com/authlint/authlint/internal/exitcode"
 )
 
@@ -47,5 +48,63 @@ func TestRunRendersJSONAndReturnsFailure(t *testing.T) {
 	}
 	if !strings.Contains(stdout.String(), `"rule_id": "JWT005"`) {
 		t.Fatalf("unexpected JSON output: %s", stdout.String())
+	}
+}
+
+func TestRunInitNonInteractiveWritesConfig(t *testing.T) {
+	outputPath := filepath.Join(t.TempDir(), "authlint.json")
+	var stdout, stderr bytes.Buffer
+	code := runWithInput([]string{
+		"init",
+		"--non-interactive",
+		"--output", outputPath,
+		"--issuer", "https://issuer.example",
+		"--audience", "api,admin",
+		"--jwks-url", "https://issuer.example/keys",
+		"--algorithms", "RS256,ES256",
+	}, strings.NewReader(""), &stdout, &stderr)
+	if code != exitcode.Success {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	cfg, err := config.Load(outputPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Issuer != "https://issuer.example" || len(cfg.Audiences) != 2 || cfg.JWKSURL == "" {
+		t.Fatalf("unexpected generated config: %+v", cfg)
+	}
+	if !cfg.Required.Expiration || !cfg.Required.Issuer || !cfg.Required.Audience {
+		t.Fatalf("generated config did not require standard claims: %+v", cfg.Required)
+	}
+}
+
+func TestRunInitRefusesOverwrite(t *testing.T) {
+	outputPath := filepath.Join(t.TempDir(), "authlint.json")
+	if err := os.WriteFile(outputPath, []byte("existing\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := runWithInput([]string{
+		"init", "--non-interactive", "--output", outputPath,
+		"--issuer", "https://issuer.example", "--audience", "api", "--jwks-file", "jwks.json",
+	}, strings.NewReader(""), &stdout, &stderr)
+	if code != exitcode.ConfigurationError {
+		t.Fatalf("got exit code %d", code)
+	}
+	if !strings.Contains(stderr.String(), "--force") {
+		t.Fatalf("unexpected error: %q", stderr.String())
+	}
+}
+
+func TestRunInitPromptsForMissingValues(t *testing.T) {
+	outputPath := filepath.Join(t.TempDir(), "authlint.json")
+	input := strings.NewReader("https://issuer.example\napi\nhttps://issuer.example/keys\n\n\n")
+	var stdout, stderr bytes.Buffer
+	code := runWithInput([]string{"init", "--output", outputPath}, input, &stdout, &stderr)
+	if code != exitcode.Success {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "Created") {
+		t.Fatalf("unexpected output: %q", stdout.String())
 	}
 }

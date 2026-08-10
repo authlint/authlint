@@ -19,6 +19,7 @@ The roadmap is directional. Adoption, feedback, and security research may change
 - Installation and release packages
 - Provider compatibility fixtures and integration tests
 - Configuration ergonomics
+- `authlint init` policy generation
 - Improved diagnostics and documentation
 - Security review of key and network handling
 

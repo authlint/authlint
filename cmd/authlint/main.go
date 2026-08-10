@@ -5,10 +5,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"github.com/authlint/authlint/internal/config"
 	"github.com/authlint/authlint/internal/exitcode"
 	"github.com/authlint/authlint/internal/finding"
+	"github.com/authlint/authlint/internal/initconfig"
 	"github.com/authlint/authlint/internal/input"
 	"github.com/authlint/authlint/internal/jwtcheck"
 	"github.com/authlint/authlint/internal/output"
@@ -17,10 +19,17 @@ import (
 var version = "dev"
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+	os.Exit(runWithInput(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
 
 func run(args []string, stdout, stderr io.Writer) int {
+	return runWithInput(args, strings.NewReader(""), stdout, stderr)
+}
+
+func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	if len(args) > 0 && args[0] == "init" {
+		return initconfig.Run(args[1:], stdin, stdout, stderr)
+	}
 	flags := flag.NewFlagSet("authlint", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	token := flags.String("token", "", "JWT string to validate")

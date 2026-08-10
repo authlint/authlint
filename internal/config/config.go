@@ -43,6 +43,22 @@ func Load(path string) (Config, error) {
 	return cfg, nil
 }
 
+// Save writes a validated policy as readable, deterministic JSON.
+func Save(path string, cfg Config) error {
+	if err := cfg.Validate(); err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(cfg, "", "  ")
+	if err != nil {
+		return fmt.Errorf("encode config: %w", err)
+	}
+	data = append(data, '\n')
+	if err := os.WriteFile(path, data, 0600); err != nil {
+		return fmt.Errorf("write config: %w", err)
+	}
+	return nil
+}
+
 func (c Config) Validate() error {
 	if c.ClockSkewSec < 0 {
 		return errors.New("clock_skew_seconds must not be negative")

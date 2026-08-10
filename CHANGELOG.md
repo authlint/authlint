@@ -4,6 +4,21 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.1.3] - 2026-08-10
+
+### Added
+
+- `authlint init` for interactive and non-interactive policy generation.
+- Safe refusal to overwrite an existing policy without `--force`.
+- CLI and configuration tests for generated policies and onboarding behavior.
+
+## [0.1.2] - 2026-08-02
+
+### Added
+
+- Provider compatibility documentation and deterministic regression coverage.
+- Provider-shaped JWKS metadata coverage for RSA and EC verification.
+
 ## [0.1.1] - 2026-08-02
 
 ### Added
@@ -11,7 +26,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Release-oriented installation and real-token getting-started guidance.
 - CI usage guidance for secret-safe JSON validation.
 - Integration coverage for ES256 tokens and JWKS key selection during rotation.
-- Provider-shaped JWKS metadata coverage for RSA and EC verification.
 
 ### Changed
 

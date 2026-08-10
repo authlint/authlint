@@ -17,7 +17,24 @@ Build AuthLint from source:
 go build -o bin/authlint ./cmd/authlint
 ```
 
-Create a configuration based on [`examples/basic.json`](../examples/basic.json), then validate a token:
+Create a policy interactively:
+
+```sh
+bin/authlint init
+```
+
+Or generate one non-interactively:
+
+```sh
+bin/authlint init --non-interactive \
+  --issuer https://issuer.example.com/ \
+  --audience my-api \
+  --jwks-url https://issuer.example.com/.well-known/jwks.json
+```
+
+The command refuses to overwrite an existing `authlint.json` unless you add
+`--force`. You can also use the example policy at
+[`examples/basic.json`](../examples/basic.json), then validate a token:
 
 ```sh
 bin/authlint --token-file ./token.jwt --config ./authlint.json

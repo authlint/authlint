@@ -12,7 +12,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.1.0 is the first public validator release.
+AuthLint v0.1.3 is the current public validator release.
 
 ## v0.1 scope
 
@@ -47,7 +47,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.1.0 release](https://github.com/authlint/authlint/releases/tag/v0.1.0), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.1.3 release](https://github.com/authlint/authlint/releases/tag/v0.1.3), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -57,6 +57,21 @@ Validate a token using the example policy:
 
 ```sh
 bin/authlint --token-file ./token.jwt --config ./examples/basic.json
+```
+
+Create a policy interactively:
+
+```sh
+bin/authlint init
+```
+
+For scripts, provide all required values explicitly:
+
+```sh
+bin/authlint init --non-interactive \
+  --issuer https://issuer.example.com/ \
+  --audience my-api \
+  --jwks-url https://issuer.example.com/.well-known/jwks.json
 ```
 
 Use `--json` for machine-readable findings:
