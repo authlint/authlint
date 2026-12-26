@@ -4,6 +4,15 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.3.0] - 2026-12-26
+
+### Added
+
+- `authlint oidc check` for explicit-issuer OIDC discovery and JWT validation.
+- Issuer equality and HTTPS/loopback endpoint checks.
+- Deterministic discovery and end-to-end command tests.
+- Successful help behavior for the root and subcommands.
+
 ## [0.2.1] - 2026-12-26
 
 ### Added

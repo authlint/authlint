@@ -2,13 +2,22 @@ package main
 
 import (
 	"bytes"
+	"crypto/rand"
+	"crypto/rsa"
+	"encoding/base64"
+	"encoding/json"
+	"math/big"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/authlint/authlint/internal/config"
 	"github.com/authlint/authlint/internal/exitcode"
+	"github.com/golang-jwt/jwt/v5"
 )
 
 func TestRunRequiresExactlyOneTokenInput(t *testing.T) {
@@ -28,6 +37,16 @@ func TestRunPrintsVersion(t *testing.T) {
 	}
 	if strings.TrimSpace(stdout.String()) != version {
 		t.Fatalf("got version %q", stdout.String())
+	}
+}
+
+func TestRunOIDCHelpSucceeds(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"oidc", "check", "--help"}, &stdout, &stderr); code != exitcode.Success {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "Usage of authlint oidc check") {
+		t.Fatalf("unexpected help output: %q", stderr.String())
 	}
 }
 
@@ -72,6 +91,55 @@ func TestRunWritesSARIFAndReturnsFailure(t *testing.T) {
 	}
 	if !strings.Contains(string(data), `"ruleId": "JWT005"`) {
 		t.Fatalf("unexpected SARIF output: %s", data)
+	}
+}
+
+func TestRunOIDCRequiresSubcommand(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"oidc"}, &stdout, &stderr); code != exitcode.ConfigurationError {
+		t.Fatalf("got exit code %d", code)
+	}
+	if !strings.Contains(stderr.String(), "oidc check") {
+		t.Fatalf("unexpected error: %q", stderr.String())
+	}
+}
+
+func TestRunOIDCCheckDiscoversJWKSAndValidatesToken(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var server *httptest.Server
+	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/.well-known/openid-configuration":
+			_, _ = w.Write([]byte(`{"issuer":"` + server.URL + `","jwks_uri":"` + server.URL + `/keys"}`))
+		case "/keys":
+			n := base64.RawURLEncoding.EncodeToString(key.PublicKey.N.Bytes())
+			e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.PublicKey.E)).Bytes())
+			_ = json.NewEncoder(w).Encode(map[string]any{"keys": []map[string]string{{"kty": "RSA", "kid": "", "alg": "RS256", "use": "sig", "n": n, "e": e}}})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	token, err := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
+		"iss": server.URL,
+		"aud": "authlint-api",
+		"exp": time.Now().Add(time.Hour).Unix(),
+	}).SignedString(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"oidc", "check", "--issuer", server.URL, "--audience", "authlint-api", "--token", token, "--json"}, &stdout, &stderr)
+	if code != exitcode.Success {
+		t.Fatalf("got exit code %d, stdout=%s stderr=%s", code, stdout.String(), stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "[]") {
+		t.Fatalf("unexpected findings: %s", stdout.String())
 	}
 }
 

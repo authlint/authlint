@@ -27,6 +27,9 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	force := flags.Bool("force", false, "overwrite an existing output file")
 	nonInteractive := flags.Bool("non-interactive", false, "fail instead of prompting for missing values")
 	if err := flags.Parse(args); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
 		return exitcode.ConfigurationError
 	}
 	if flags.NArg() > 0 {

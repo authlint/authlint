@@ -30,7 +30,13 @@ The roadmap is directional. Adoption, feedback, and security research may change
 - Credential-free demonstration workflow
 - Pinned, checksum-verified release downloads
 
-## v0.3 — OIDC discovery — next
+## v0.3 — OIDC discovery — released as v0.3.0
+
+- Explicit issuer and audience inputs
+- OIDC provider metadata discovery
+- Discovered issuer equality validation
+- Safe JWKS endpoint validation
+- JWT validation through discovered JWKS
 
 Validate issuer metadata and discovery configuration, building on the v0.1 key and policy model.
 

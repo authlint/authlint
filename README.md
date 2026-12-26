@@ -16,7 +16,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.2.0 is the current public validator release.
+AuthLint v0.3.0 is the current public validator release.
 
 ## v0.1 scope
 
@@ -51,7 +51,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.2.0 release](https://github.com/authlint/authlint/releases/tag/v0.2.0), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.3.0 release](https://github.com/authlint/authlint/releases/tag/v0.3.0), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -60,7 +60,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.2.0
+go install github.com/authlint/authlint/cmd/authlint@v0.3.0
 ```
 
 The fastest path is:
@@ -136,6 +136,20 @@ and can produce a SARIF report for code scanning. See [CI usage](docs/ci.md).
 Try the credential-free [AuthLint demo workflow](.github/workflows/authlint-demo.yml)
 from the repository's Actions tab to see an intentional JWT finding become a
 SARIF result.
+
+## OIDC discovery
+
+For an OpenID Connect issuer, AuthLint can discover the provider's metadata and
+JWKS endpoint while still requiring the trusted issuer and audience explicitly:
+
+```sh
+authlint oidc check \
+  --issuer https://issuer.example.com \
+  --audience my-api \
+  --token "$JWT"
+```
+
+See [OIDC discovery](docs/oidc.md) for the network and trust-boundary details.
 
 ## Project resources
 

@@ -13,6 +13,7 @@ import (
 	"github.com/authlint/authlint/internal/initconfig"
 	"github.com/authlint/authlint/internal/input"
 	"github.com/authlint/authlint/internal/jwtcheck"
+	"github.com/authlint/authlint/internal/oidcdiscovery"
 	"github.com/authlint/authlint/internal/output"
 )
 
@@ -30,6 +31,9 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	if len(args) > 0 && args[0] == "init" {
 		return initconfig.Run(args[1:], stdin, stdout, stderr)
 	}
+	if len(args) > 0 && args[0] == "oidc" {
+		return runOIDC(args[1:], stdout, stderr)
+	}
 	flags := flag.NewFlagSet("authlint", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	token := flags.String("token", "", "JWT string to validate")
@@ -39,6 +43,9 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	sarifOutput := flags.String("sarif", "", "write SARIF findings to this file")
 	showVersion := flags.Bool("version", false, "print the AuthLint version")
 	if err := flags.Parse(args); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
 		return exitcode.ConfigurationError
 	}
 	if *showVersion {
@@ -90,6 +97,88 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 		}
 	}
 	return resultCode(findings)
+}
+
+func runOIDC(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] != "check" {
+		fmt.Fprintln(stderr, "error: use `authlint oidc check`")
+		return exitcode.ConfigurationError
+	}
+	flags := flag.NewFlagSet("authlint oidc check", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	issuer := flags.String("issuer", "", "trusted OpenID issuer")
+	audience := flags.String("audience", "", "allowed audience or comma-separated audiences")
+	token := flags.String("token", "", "JWT string to validate")
+	tokenFile := flags.String("token-file", "", "file containing a JWT to validate")
+	jsonOutput := flags.Bool("json", false, "emit JSON findings")
+	sarifOutput := flags.String("sarif", "", "write SARIF findings to this file")
+	clockSkew := flags.Int64("clock-skew-seconds", 30, "allowed clock skew in seconds")
+	if err := flags.Parse(args[1:]); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
+		return exitcode.ConfigurationError
+	}
+	if *issuer == "" || *audience == "" {
+		fmt.Fprintln(stderr, "error: --issuer and --audience are required")
+		return exitcode.ConfigurationError
+	}
+	if (*token == "" && *tokenFile == "") || (*token != "" && *tokenFile != "") {
+		fmt.Fprintln(stderr, "error: provide exactly one of --token or --token-file")
+		return exitcode.ConfigurationError
+	}
+	jwksURL, err := oidcdiscovery.Discover(*issuer)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	cfg := config.Config{
+		Issuer:       *issuer,
+		Audiences:    splitCSV(*audience),
+		JWKSURL:      jwksURL,
+		ClockSkewSec: *clockSkew,
+	}
+	var tokenString string
+	if *token != "" {
+		tokenString, err = input.FromString(*token)
+	} else {
+		tokenString, err = input.FromFile(*tokenFile)
+	}
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	findings, err := jwtcheck.Validate(tokenString, cfg)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	if *jsonOutput {
+		if err := output.JSON(stdout, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write JSON output:", err)
+			return exitcode.ConfigurationError
+		}
+	} else {
+		output.Terminal(stdout, findings)
+	}
+	if *sarifOutput != "" {
+		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write SARIF output:", err)
+			return exitcode.ConfigurationError
+		}
+	}
+	return resultCode(findings)
+}
+
+func splitCSV(value string) []string {
+	parts := strings.Split(value, ",")
+	result := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if trimmed := strings.TrimSpace(part); trimmed != "" {
+			result = append(result, trimmed)
+		}
+	}
+	return result
 }
 
 func resultCode(findings []finding.Finding) int {
