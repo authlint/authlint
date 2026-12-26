@@ -51,6 +51,30 @@ func TestRunRendersJSONAndReturnsFailure(t *testing.T) {
 	}
 }
 
+func TestRunWritesSARIFAndReturnsFailure(t *testing.T) {
+	dir := t.TempDir()
+	configPath := filepath.Join(dir, "config.json")
+	sarifPath := filepath.Join(dir, "results.sarif")
+	if err := os.WriteFile(configPath, []byte(`{}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := run([]string{
+		"--token", "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMjMifQ.",
+		"--config", configPath, "--sarif", sarifPath,
+	}, &stdout, &stderr)
+	if code != exitcode.Failures {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	data, err := os.ReadFile(sarifPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), `"ruleId": "JWT005"`) {
+		t.Fatalf("unexpected SARIF output: %s", data)
+	}
+}
+
 func TestRunInitNonInteractiveWritesConfig(t *testing.T) {
 	outputPath := filepath.Join(t.TempDir(), "authlint.json")
 	var stdout, stderr bytes.Buffer

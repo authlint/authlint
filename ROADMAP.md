@@ -23,31 +23,38 @@ The roadmap is directional. Adoption, feedback, and security research may change
 - Improved diagnostics and documentation
 - Security review of key and network handling
 
-## v0.2 — OIDC discovery
+## v0.2 — CI integration — next
+
+- First-party GitHub Action
+- SARIF output for code scanning
+- Credential-free demonstration workflow
+- Pinned, checksum-verified release downloads
+
+## v0.3 — OIDC discovery
 
 Validate issuer metadata and discovery configuration, building on the v0.1 key and policy model.
 
-## v0.3 — OAuth configuration
+## v0.4 — OAuth configuration
 
 Inspect OAuth-related configuration and endpoints without requiring framework-specific integrations.
 
-## v0.4 — Authorization policy
+## v0.5 — Authorization policy
 
 Introduce policy validation for RBAC and related authorization models after the diagnostic model has proven itself on JWT and OIDC.
 
-## v0.5 — Session security
+## v0.6 — Session security
 
 Validate session lifetime, cookie, rotation, and invalidation policies.
 
-## v0.6 — CI integrations
+## v0.7 — Additional CI integrations
 
 Add SARIF and GitHub Action support once rule IDs, severities, and JSON output are stable.
 
-## v0.7 — Runtime identity inspection
+## v0.8 — Runtime identity inspection
 
 Explore runtime and deployment inspection with explicit boundaries around network access and credentials.
 
-## v0.8 — AI agents and MCP
+## v0.9 — AI agents and MCP
 
 Address identity validation for agent and MCP ecosystems after the core policy and finding model is mature.
 

@@ -12,7 +12,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.1.3 is the current public validator release.
+AuthLint v0.2.0 is the current public validator release.
 
 ## v0.1 scope
 
@@ -47,7 +47,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.1.3 release](https://github.com/authlint/authlint/releases/tag/v0.1.3), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.2.0 release](https://github.com/authlint/authlint/releases/tag/v0.2.0), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -99,6 +99,22 @@ See [Getting Started](docs/getting-started.md) for the complete workflow and
 [Configuration](docs/configuration.md) for all policy fields.
 
 Exit codes are stable for CI: `0` means success, `1` warnings, `2` validation failures, and `3` invalid configuration or runtime errors.
+
+## GitHub Action
+
+Use AuthLint in a pull request with the first-party action:
+
+```yaml
+- name: Validate identity token
+  uses: authlint/authlint@v0.2.0
+  with:
+    token: ${{ secrets.TEST_JWT }}
+    config: ./authlint.json
+    sarif-file: authlint-results.sarif
+```
+
+The action runs locally on the GitHub runner, verifies the release checksum,
+and can produce a SARIF report for code scanning. See [CI usage](docs/ci.md).
 
 ## Project resources
 

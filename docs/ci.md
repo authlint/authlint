@@ -9,7 +9,36 @@ AuthLint is intended to run locally and in CI. The CLI exit-code contract is:
 | 2 | Validation completed with failures |
 | 3 | Configuration or runtime error |
 
-The repository's CI verifies formatting, tests, vet, and CLI compilation. GitHub Action and SARIF integration are planned after the rule and output contracts have had more time to stabilize.
+The repository's CI verifies formatting, tests, vet, and CLI compilation.
+
+## GitHub Action and SARIF
+
+AuthLint provides a first-party GitHub Action for Linux and macOS runners:
+
+```yaml
+- name: Run AuthLint
+  uses: authlint/authlint@v0.2.0
+  with:
+    token: ${{ secrets.TEST_JWT }}
+    config: ./authlint.json
+    sarif-file: authlint-results.sarif
+```
+
+The action downloads a pinned release binary and verifies its SHA-256 checksum.
+It does not send tokens to AuthLint or to a hosted service. Use
+`continue-on-error: true` when you want a later SARIF upload step to run after
+findings:
+
+```yaml
+- name: Upload AuthLint results
+  if: always()
+  uses: github/codeql-action/upload-sarif@v3
+  with:
+    sarif_file: authlint-results.sarif
+```
+
+The complete credential-free demonstration is in
+`.github/workflows/authlint-demo.yml`; run it manually from the Actions tab.
 
 ## Using AuthLint in CI
 

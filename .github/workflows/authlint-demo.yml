@@ -1,0 +1,38 @@
+name: AuthLint demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # This fixture is intentionally invalid so the workflow demonstrates a finding.
+      - name: Run AuthLint
+        id: authlint
+        uses: authlint/authlint@v0.2.0
+        continue-on-error: true
+        with:
+          token-file: examples/invalid-none.jwt
+          config: examples/demo-policy.json
+          sarif-file: authlint-results.sarif
+
+      - name: Upload SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: authlint-results.sarif
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authlint-results
+          path: authlint-results.sarif

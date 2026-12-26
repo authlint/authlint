@@ -1,0 +1,41 @@
+package output
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/authlint/authlint/internal/finding"
+)
+
+func TestSARIFFileWritesActionableReportWithoutToken(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "results.sarif")
+	findings := []finding.Finding{{
+		RuleID: "JWT002", Severity: finding.SeverityFailure,
+		Title: "Signature validation failed", Message: "The signature is invalid.",
+		Why: "An invalid signature cannot be trusted.", Remediation: "Use the correct JWKS.",
+	}}
+	if err := SARIFFile(path, findings); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var report sarifReport
+	if err := json.Unmarshal(data, &report); err != nil {
+		t.Fatal(err)
+	}
+	if report.Version != "2.1.0" || len(report.Runs) != 1 || len(report.Runs[0].Results) != 1 {
+		t.Fatalf("unexpected SARIF shape: %+v", report)
+	}
+	result := report.Runs[0].Results[0]
+	if result.RuleID != "JWT002" || result.Level != "error" || result.Props["why"] == "" {
+		t.Fatalf("unexpected SARIF result: %+v", result)
+	}
+	if strings.Contains(string(data), "eyJ") {
+		t.Fatal("SARIF must not contain token material")
+	}
+}

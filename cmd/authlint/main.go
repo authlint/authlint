@@ -36,6 +36,7 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	tokenFile := flags.String("token-file", "", "file containing a JWT to validate")
 	configFile := flags.String("config", "", "JSON validation configuration")
 	jsonOutput := flags.Bool("json", false, "emit JSON findings")
+	sarifOutput := flags.String("sarif", "", "write SARIF findings to this file")
 	showVersion := flags.Bool("version", false, "print the AuthLint version")
 	if err := flags.Parse(args); err != nil {
 		return exitcode.ConfigurationError
@@ -81,6 +82,12 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 		}
 	} else {
 		output.Terminal(stdout, findings)
+	}
+	if *sarifOutput != "" {
+		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write SARIF output:", err)
+			return exitcode.ConfigurationError
+		}
 	}
 	return resultCode(findings)
 }

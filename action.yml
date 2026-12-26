@@ -1,0 +1,119 @@
+name: AuthLint
+description: Validate a JWT with AuthLint and optionally produce a SARIF report
+author: authlint
+
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  version:
+    description: AuthLint release to run
+    required: false
+    default: v0.2.0
+  token:
+    description: JWT value to validate; prefer token-file when possible
+    required: false
+  token-file:
+    description: Path to a file containing the JWT
+    required: false
+  config:
+    description: Path to the AuthLint JSON policy
+    required: false
+    default: authlint.json
+  sarif-file:
+    description: Path for the SARIF report, relative to the workspace
+    required: false
+    default: authlint-results.sarif
+  fail-on-findings:
+    description: Return AuthLint's non-zero exit code when findings are present
+    required: false
+    default: "true"
+
+outputs:
+  sarif-file:
+    description: Absolute path to the generated SARIF report
+    value: ${{ steps.validate.outputs.sarif-file }}
+  exit-code:
+    description: AuthLint's validation exit code
+    value: ${{ steps.validate.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Download AuthLint
+      shell: bash
+      env:
+        AUTHLINT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        case "$RUNNER_OS" in
+          Linux) platform=linux ;;
+          macOS) platform=darwin ;;
+          *) echo "AuthLint action currently supports Linux and macOS runners" >&2; exit 3 ;;
+        esac
+        case "$RUNNER_ARCH" in
+          X64) arch=amd64 ;;
+          ARM64) arch=arm64 ;;
+          *) echo "Unsupported runner architecture: $RUNNER_ARCH" >&2; exit 3 ;;
+        esac
+        asset="authlint_${AUTHLINT_VERSION}_${platform}_${arch}.tar.gz"
+        base="https://github.com/authlint/authlint/releases/download/${AUTHLINT_VERSION}"
+        install_dir="$RUNNER_TEMP/authlint/${AUTHLINT_VERSION}"
+        mkdir -p "$install_dir"
+        curl --fail --silent --show-error --location "$base/$asset" --output "$install_dir/$asset"
+        curl --fail --silent --show-error --location "$base/checksums.txt" --output "$install_dir/checksums.txt"
+        grep "  $asset$" "$install_dir/checksums.txt" | (cd "$install_dir" && sha256sum --check -)
+        tar -xzf "$install_dir/$asset" -C "$install_dir"
+        echo "AUTHLINT_BIN=$install_dir/authlint" >> "$GITHUB_ENV"
+
+    - name: Validate JWT
+      id: validate
+      shell: bash
+      env:
+        AUTHLINT_TOKEN: ${{ inputs.token }}
+        AUTHLINT_TOKEN_FILE: ${{ inputs.token-file }}
+        AUTHLINT_CONFIG: ${{ inputs.config }}
+        AUTHLINT_SARIF_FILE: ${{ inputs.sarif-file }}
+        AUTHLINT_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+      run: |
+        set -uo pipefail
+        if [ -n "$AUTHLINT_TOKEN" ] && [ -n "$AUTHLINT_TOKEN_FILE" ]; then
+          echo "Provide only one of token or token-file" >&2
+          exit 3
+        fi
+        if [ -z "$AUTHLINT_TOKEN" ] && [ -z "$AUTHLINT_TOKEN_FILE" ]; then
+          echo "Provide one of token or token-file" >&2
+          exit 3
+        fi
+        if [[ "$AUTHLINT_SARIF_FILE" = /* ]]; then
+          sarif_path="$AUTHLINT_SARIF_FILE"
+        else
+          sarif_path="$GITHUB_WORKSPACE/$AUTHLINT_SARIF_FILE"
+        fi
+        mkdir -p "$(dirname "$sarif_path")"
+        if [ -n "$AUTHLINT_TOKEN" ]; then
+          token_path="$RUNNER_TEMP/authlint-token.jwt"
+          umask 077
+          printf '%s' "$AUTHLINT_TOKEN" > "$token_path"
+          token_args=(--token-file "$token_path")
+        else
+          if [[ "$AUTHLINT_TOKEN_FILE" = /* ]]; then
+            token_path="$AUTHLINT_TOKEN_FILE"
+          else
+            token_path="$GITHUB_WORKSPACE/$AUTHLINT_TOKEN_FILE"
+          fi
+          token_args=(--token-file "$token_path")
+        fi
+        if [[ "$AUTHLINT_CONFIG" = /* ]]; then
+          config_path="$AUTHLINT_CONFIG"
+        else
+          config_path="$GITHUB_WORKSPACE/$AUTHLINT_CONFIG"
+        fi
+        "$AUTHLINT_BIN" "${token_args[@]}" --config "$config_path" --sarif "$sarif_path"
+        status=$?
+        echo "sarif-file=$sarif_path" >> "$GITHUB_OUTPUT"
+        echo "exit-code=$status" >> "$GITHUB_OUTPUT"
+        if [ "$status" -ne 0 ] && [ "$AUTHLINT_FAIL_ON_FINDINGS" = "true" ]; then
+          exit "$status"
+        fi

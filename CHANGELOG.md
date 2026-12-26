@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.2.0] - 2026-12-26
+
+### Added
+
+- SARIF 2.1.0 output via `--sarif`.
+- First-party GitHub Action with pinned release downloads and checksum verification.
+- Credential-free GitHub Action demonstration workflow.
+
 ## [0.1.3] - 2026-08-10
 
 ### Added

@@ -1,0 +1,11 @@
+{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["authlint-demo"],
+  "allowed_algorithms": ["RS256"],
+  "required": {
+    "exp": true,
+    "iss": true,
+    "aud": true
+  },
+  "clock_skew_seconds": 30
+}
