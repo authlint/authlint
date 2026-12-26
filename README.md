@@ -234,6 +234,7 @@ and add `repo: https://github.com/authlint/authlint` at `rev: v0.9.0` in your
 
 - Website: [authlint.dev](https://authlint.dev/)
 - GitHub: [github.com/authlint/authlint](https://github.com/authlint/authlint)
+- [Rule catalog](https://authlint.dev/rules) — stable JWT, OAuth, authorization, and session diagnostics
 - [Vision](VISION.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
