@@ -10,7 +10,7 @@ inputs:
   version:
     description: AuthLint release to run
     required: false
-    default: v0.9.1
+    default: v0.9.2
   token:
     description: JWT value to validate; prefer token-file when possible
     required: false
@@ -58,6 +58,7 @@ runs:
           *) echo "Unsupported runner architecture: $RUNNER_ARCH" >&2; exit 3 ;;
         esac
         asset="authlint_${AUTHLINT_VERSION}_${platform}_${arch}.tar.gz"
+        binary="authlint_${AUTHLINT_VERSION}_${platform}_${arch}"
         base="https://github.com/authlint/authlint/releases/download/${AUTHLINT_VERSION}"
         install_dir="$RUNNER_TEMP/authlint/${AUTHLINT_VERSION}"
         mkdir -p "$install_dir"
@@ -65,7 +66,7 @@ runs:
         curl --fail --silent --show-error --location "$base/checksums.txt" --output "$install_dir/checksums.txt"
         grep "  $asset$" "$install_dir/checksums.txt" | (cd "$install_dir" && sha256sum --check -)
         tar -xzf "$install_dir/$asset" -C "$install_dir"
-        echo "AUTHLINT_BIN=$install_dir/authlint" >> "$GITHUB_ENV"
+        echo "AUTHLINT_BIN=$install_dir/$binary" >> "$GITHUB_ENV"
 
     - name: Validate JWT
       id: validate

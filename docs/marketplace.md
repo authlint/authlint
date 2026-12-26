@@ -17,7 +17,7 @@ AuthLint's current listing is available at
 The listing should point users to the current immutable release tag:
 
 ```yaml
-- uses: authlint/authlint@v0.9.1
+- uses: authlint/authlint@v0.9.2
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json

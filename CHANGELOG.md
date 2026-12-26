@@ -4,6 +4,13 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.9.2] - 2026-12-26
+
+### Fixed
+
+- Resolve the versioned executable name inside release archives so the
+  GitHub Action can run the downloaded binary on Linux and macOS.
+
 ## [0.9.1] - 2026-12-26
 
 ### Fixed
