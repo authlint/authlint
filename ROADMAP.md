@@ -108,6 +108,9 @@ adding a new ecosystem:
 This milestone should be driven by real compatibility reports, not by a growing
 vendor list.
 
+The policy-bundle and sanitized-fixture slices are implemented on `main` and
+remain unreleased until the v0.9 compatibility surface is reviewed as a whole.
+
 ## v0.10 — AI agents and MCP — planned
 
 Address identity validation for agent and MCP ecosystems only after the core

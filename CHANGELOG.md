@@ -4,6 +4,16 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [Unreleased]
+
+### Added
+
+- Explicit policy bundles for running OAuth, authorization, and session checks
+  together in CI, with source-aware findings.
+- Sanitized provider-shaped JWKS fixtures for RSA rotation metadata and EC
+  P-256 keys.
+- Regression coverage for JWTs whose `aud` claim is an array.
+
 ## [0.8.2] - 2026-12-26
 
 ### Fixed

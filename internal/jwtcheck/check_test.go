@@ -228,6 +228,29 @@ func TestValidateReportsInvalidAudience(t *testing.T) {
 	}
 }
 
+func TestValidateAcceptsConfiguredAudienceInArrayClaim(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := signedToken(t, key, jwt.MapClaims{
+		"aud": []string{"unrelated-service", "expected"},
+		"iss": "https://issuer.example",
+		"exp": time.Now().Add(time.Hour).Unix(),
+	})
+	findings, err := Validate(token, config.Config{
+		Issuer:    "https://issuer.example",
+		Audiences: []string{"expected"},
+		JWKSFile:  writeJWKS(t, key),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 0 {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
 func signedToken(t *testing.T, key *rsa.PrivateKey, claims jwt.MapClaims) string {
 	t.Helper()
 	token, err := jwt.NewWithClaims(jwt.SigningMethodRS256, claims).SignedString(key)
