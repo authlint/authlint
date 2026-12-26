@@ -18,6 +18,7 @@ This directory contains user-facing documentation that is too detailed for the r
 - `security-model.md` — trust boundaries, network access, and key handling
 - `provider-compatibility.md` — deterministic fixtures and live smoke-test guidance
 - `releasing.md` — release checklist and artifact policy
+- `stability.md` — compatibility promises and v1.0 release evidence
 
 Community entry points live in `CONTRIBUTING.md`, `SUPPORT.md`, and the issue
 templates under `.github/ISSUE_TEMPLATE/`.

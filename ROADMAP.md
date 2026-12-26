@@ -115,6 +115,25 @@ finding model, network boundaries, and CI workflows have real external usage.
 Start with explicit configuration checks and conservative trust boundaries; do
 not begin with runtime agent interception or a hosted control plane.
 
-## v1.0 — Stable identity linting platform
+## v1.0 — Stable identity linting platform — release gate, not a feature checklist
 
-Define compatibility guarantees for rules, configuration, output formats, and extension points.
+AuthLint v1.0 will be the first stable compatibility boundary for the core
+identity-linting workflow. It is not dependent on completing every future
+ecosystem, and it is not earned by star count alone.
+
+The release requires:
+
+- stable command, rule, configuration, exit-code, JSON, and SARIF contracts;
+- current threat-model and security-boundary documentation with no unexplained
+  critical or high-severity release blocker;
+- reproducible, checksum-verified release artifacts for supported platforms;
+- version-pinned GitHub Action and reusable workflow interfaces;
+- external usage or compatibility feedback from repositories outside the core
+  maintainer workflow; and
+- complete onboarding, rule, migration, contribution, and release documentation.
+
+Publish a release candidate and complete the evidence review before tagging
+v1.0. AI agents, MCP, SAML, passkeys, and additional integrations may remain
+separate post-v1.0 milestones when they are not yet ready for stable support.
+See [stability and compatibility](docs/stability.md) and
+[ADR 0014](decisions/0014-v1-stability-contract.md).
