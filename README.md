@@ -32,9 +32,9 @@ Use the [GitHub Action](docs/ci.md) for pull requests and the [pre-commit
 hooks](docs/ci.md#pre-commit) for local policy feedback. Never commit production
 tokens or private keys; use sanitized fixtures or the CI secret manager.
 
-## v0.1 scope
+## Current scope
 
-The CLI validates JWTs supplied as:
+AuthLint began with one deliberately small job: validating JWTs supplied as:
 
 - a JWT string;
 - a local JWT file; or
@@ -42,7 +42,7 @@ The CLI validates JWTs supplied as:
 
 It will report signature, algorithm, required-claim, expiry, issuer, audience, and clock-skew findings in terminal and JSON formats. It will return stable exit codes for local use and CI.
 
-Source-code analysis, framework integrations, SARIF, GitHub annotations, and advanced JWT attacks are intentionally outside v0.1.
+The current public release also supports OIDC provider inspection, OAuth client policy checks, framework-agnostic authorization and browser-session policies, policy bundles, SARIF output, a GitHub Action, and pre-commit hooks. Source-code analysis and framework integrations remain outside the current scope. See the [public rule catalog](https://authlint.dev/rules) for exact diagnostic coverage.
 
 ## Design principles
 

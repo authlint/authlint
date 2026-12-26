@@ -15,6 +15,6 @@ Please remove tokens, private keys, credentials, and customer data before postin
 
 ## Environment
 
-- AuthLint version or commit:
+- AuthLint version or commit: v0.9.0
 - Operating system:
 - Go version, if building from source:

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability report
+    url: https://github.com/authlint/authlint/security/advisories/new
+    about: Report a security vulnerability privately; do not post credentials or production tokens.
+  - name: Documentation and rule catalog
+    url: https://authlint.dev/rules
+    about: Check the public rule catalog before opening a duplicate issue.
