@@ -46,10 +46,30 @@ func TestRunRootHelpListsCommands(t *testing.T) {
 	if code := run([]string{"--help"}, &stdout, &stderr); code != exitcode.Success {
 		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
 	}
-	for _, command := range []string{"authlint init", "authlint oidc inspect", "authlint oauth check", "authlint authz check", "authlint session check"} {
+	for _, command := range []string{"authlint init", "authlint oidc inspect", "authlint oauth check", "authlint authz check", "authlint session check", "authlint bundle check"} {
 		if !strings.Contains(stderr.String(), command) {
 			t.Fatalf("help output missing %q: %s", command, stderr.String())
 		}
+	}
+}
+
+func TestRunBundleCheckAnnotatesJSONFindings(t *testing.T) {
+	dir := t.TempDir()
+	policyPath := filepath.Join(dir, "session.json")
+	bundlePath := filepath.Join(dir, "bundle.json")
+	if err := os.WriteFile(policyPath, []byte(`{"cookie":{"secure":false},"session":{},"csrf":{"required":false}}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(bundlePath, []byte(`{"checks":[{"type":"session","config":"session.json"}]}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"bundle", "check", "--config", bundlePath, "--json"}, &stdout, &stderr)
+	if code != exitcode.Failures {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), `"source": "session.json"`) || !strings.Contains(stdout.String(), `"rule_id": "SESSION001"`) {
+		t.Fatalf("unexpected bundle findings: %s", stdout.String())
 	}
 }
 

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/authlint/authlint/internal/authzcheck"
+	"github.com/authlint/authlint/internal/bundle"
 	"github.com/authlint/authlint/internal/config"
 	"github.com/authlint/authlint/internal/exitcode"
 	"github.com/authlint/authlint/internal/finding"
@@ -46,6 +47,9 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	if len(args) > 0 && args[0] == "session" {
 		return runSession(args[1:], stdout, stderr)
 	}
+	if len(args) > 0 && args[0] == "bundle" {
+		return runBundle(args[1:], stdout, stderr)
+	}
 	flags := flag.NewFlagSet("authlint", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	flags.Usage = func() {
@@ -57,6 +61,7 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 		fmt.Fprintln(flags.Output(), "  authlint oauth check --config FILE      Lint an OAuth client policy")
 		fmt.Fprintln(flags.Output(), "  authlint authz check --config FILE      Lint an authorization policy")
 		fmt.Fprintln(flags.Output(), "  authlint session check --config FILE    Lint a session security policy")
+		fmt.Fprintln(flags.Output(), "  authlint bundle check --config FILE     Run multiple explicit policy checks")
 		fmt.Fprintln(flags.Output(), "")
 		fmt.Fprintln(flags.Output(), "Examples:")
 		fmt.Fprintln(flags.Output(), "  authlint init")
@@ -371,6 +376,65 @@ func runSession(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 	return resultCode(findings)
+}
+
+func runBundle(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] != "check" {
+		fmt.Fprintln(stderr, "error: use `authlint bundle check`")
+		return exitcode.ConfigurationError
+	}
+	flags := flag.NewFlagSet("authlint bundle check", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	configFile := flags.String("config", "", "JSON policy bundle manifest")
+	jsonOutput := flags.Bool("json", false, "emit JSON findings")
+	sarifOutput := flags.String("sarif", "", "write SARIF findings to this file")
+	if err := flags.Parse(args[1:]); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
+		return exitcode.ConfigurationError
+	}
+	if *configFile == "" {
+		fmt.Fprintln(stderr, "error: --config is required")
+		return exitcode.ConfigurationError
+	}
+	manifest, err := bundle.Load(*configFile)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	results, err := bundle.Run(manifest)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	findings := flattenBundleResults(results)
+	if *jsonOutput {
+		if err := output.JSON(stdout, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write JSON output:", err)
+			return exitcode.ConfigurationError
+		}
+	} else {
+		for _, result := range results {
+			message := fmt.Sprintf("%s policy passed AuthLint validation", result.Check.Type)
+			output.TerminalWithSuccess(stdout, result.Findings, message)
+		}
+	}
+	if *sarifOutput != "" {
+		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write SARIF output:", err)
+			return exitcode.ConfigurationError
+		}
+	}
+	return resultCode(findings)
+}
+
+func flattenBundleResults(results []bundle.Result) []finding.Finding {
+	findings := make([]finding.Finding, 0)
+	for _, result := range results {
+		findings = append(findings, result.Findings...)
+	}
+	return findings
 }
 
 func resultCode(findings []finding.Finding) int {

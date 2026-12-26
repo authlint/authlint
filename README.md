@@ -205,6 +205,17 @@ The first session rules cover cookie flags, timeout boundaries, session ID
 rotation, logout invalidation, and CSRF requirements. See
 [Session security](docs/session.md).
 
+## Policy bundles
+
+Run multiple explicit policy files together in local development or CI:
+
+```sh
+authlint bundle check --config ./authlint-bundle.json --json
+```
+
+See [Policy bundles](docs/bundles.md) for the manifest format and source-aware
+combined output. Bundles intentionally do not contain JWTs or other secrets.
+
 For reusable JWT validation, call AuthLint from another workflow:
 
 ```yaml

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/bundle.schema.json",
+  "checks": [
+    { "type": "oauth", "config": "oauth.json" },
+    { "type": "authz", "config": "authz.json" },
+    { "type": "session", "config": "session.json" }
+  ]
+}

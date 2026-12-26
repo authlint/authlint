@@ -11,6 +11,7 @@ This directory contains user-facing documentation that is too detailed for the r
 - `oauth.md` — OAuth client policy rules and examples
 - `authorization.md` — RBAC policy rules and examples
 - `session.md` — browser session security rules and examples
+- `bundles.md` — combining explicit policy checks for CI
 - `rules.md` — rule catalog, severity, examples, and remediation
 - `ci.md` — CI usage and exit-code behavior
 - `marketplace.md` — publishing and consuming the AuthLint Action

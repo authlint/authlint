@@ -11,6 +11,7 @@ const (
 
 // Finding is a stable, actionable diagnostic.
 type Finding struct {
+	Source      string   `json:"source,omitempty"`
 	RuleID      string   `json:"rule_id"`
 	Severity    Severity `json:"severity"`
 	Title       string   `json:"title"`

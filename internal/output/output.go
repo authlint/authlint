@@ -104,6 +104,9 @@ func buildSARIF(findings []finding.Finding) sarifReport {
 				"remediation": item.Remediation,
 			},
 		})
+		if item.Source != "" {
+			results[len(results)-1].Props["source"] = item.Source
+		}
 	}
 	return sarifReport{
 		Version: "2.1.0",
@@ -132,6 +135,9 @@ func TerminalWithSuccess(w io.Writer, findings []finding.Finding, successMessage
 	}
 	for _, item := range findings {
 		fmt.Fprintf(w, "%s %s %s\n", marker(item.Severity), item.RuleID, item.Title)
+		if item.Source != "" {
+			fmt.Fprintf(w, "  Source: %s\n", item.Source)
+		}
 		fmt.Fprintf(w, "  What: %s\n  Why:  %s\n  Fix:  %s\n", item.Message, item.Why, item.Remediation)
 	}
 }
