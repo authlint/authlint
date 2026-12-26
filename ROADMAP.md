@@ -23,14 +23,14 @@ The roadmap is directional. Adoption, feedback, and security research may change
 - Improved diagnostics and documentation
 - Security review of key and network handling
 
-## v0.2 — CI integration — next
+## v0.2 — CI integration — released as v0.2.0
 
 - First-party GitHub Action
 - SARIF output for code scanning
 - Credential-free demonstration workflow
 - Pinned, checksum-verified release downloads
 
-## v0.3 — OIDC discovery
+## v0.3 — OIDC discovery — next
 
 Validate issuer metadata and discovery configuration, building on the v0.1 key and policy model.
 

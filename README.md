@@ -2,6 +2,10 @@
 
 > The ESLint for identity.
 
+[![CI](https://github.com/authlint/authlint/actions/workflows/ci.yml/badge.svg)](https://github.com/authlint/authlint/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/authlint/authlint?display_name=tag)](https://github.com/authlint/authlint/releases)
+[![License](https://img.shields.io/github/license/authlint/authlint)](LICENSE)
+
 AuthLint is a fast, framework-agnostic developer tool for finding authentication, authorization, and identity problems before they reach production.
 
 ## Why AuthLint?
@@ -51,6 +55,19 @@ Download a prebuilt binary from the [v0.2.0 release](https://github.com/authlint
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
+```
+
+Go users can install the pinned CLI directly:
+
+```sh
+go install github.com/authlint/authlint/cmd/authlint@v0.2.0
+```
+
+The fastest path is:
+
+```sh
+authlint init
+authlint --token "$JWT" --config ./authlint.json
 ```
 
 Validate a token using the example policy:
@@ -115,6 +132,10 @@ Use AuthLint in a pull request with the first-party action:
 
 The action runs locally on the GitHub runner, verifies the release checksum,
 and can produce a SARIF report for code scanning. See [CI usage](docs/ci.md).
+
+Try the credential-free [AuthLint demo workflow](.github/workflows/authlint-demo.yml)
+from the repository's Actions tab to see an intentional JWT finding become a
+SARIF result.
 
 ## Project resources
 

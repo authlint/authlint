@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.2.1] - 2026-12-26
+
+### Added
+
+- Repository badges and a faster `go install` onboarding path.
+- Bug and provider-compatibility issue templates.
+- Community support guidance and an updated roadmap status.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

@@ -1,0 +1,37 @@
+name: Provider compatibility report
+description: Report compatibility with an identity provider using sanitized details.
+title: "provider: "
+labels: [provider-compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Never include JWTs, private keys, client secrets, or production tenant
+        identifiers.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and version
+      placeholder: Keycloak 26.x, Auth0, Cognito, Entra ID
+    validations:
+      required: true
+  - type: input
+    id: authlint-version
+    attributes:
+      label: AuthLint version
+      placeholder: v0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Token and JWKS shape
+      description: Include algorithm, key type, kid behavior, issuer shape, and audience shape.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and sanitized reproduction
+    validations:
+      required: true

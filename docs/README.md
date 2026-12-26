@@ -14,4 +14,7 @@ This directory contains user-facing documentation that is too detailed for the r
 - `provider-compatibility.md` — deterministic fixtures and live smoke-test guidance
 - `releasing.md` — release checklist and artifact policy
 
+Community entry points live in `CONTRIBUTING.md`, `SUPPORT.md`, and the issue
+templates under `.github/ISSUE_TEMPLATE/`.
+
 Documentation should be added with the feature it explains. A feature is not complete until its behavior, examples, and failure modes are documented.
