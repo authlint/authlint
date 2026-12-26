@@ -133,6 +133,10 @@ Use AuthLint in a pull request with the first-party action:
 The action runs locally on the GitHub runner, verifies the release checksum,
 and can produce a SARIF report for code scanning. See [CI usage](docs/ci.md).
 
+AuthLint is also ready to publish in the [GitHub Actions
+Marketplace](docs/marketplace.md). Until the listing is approved, reference the
+repository directly as shown above.
+
 Try the credential-free [AuthLint demo workflow](.github/workflows/authlint-demo.yml)
 from the repository's Actions tab to see an intentional JWT finding become a
 SARIF result.

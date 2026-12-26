@@ -74,6 +74,12 @@ Validate session lifetime, cookie, rotation, and invalidation policies.
 - Pre-commit hooks for OAuth, authorization, and session policies
 - SARIF and GitHub Action adoption documentation
 
+## v0.7.x — Community and adoption maintenance — released as v0.7.1
+
+- GitHub Actions Marketplace publication documentation
+- Code of Conduct for external contributors
+- Installation and configuration documentation cleanup
+
 ## v0.8 — Runtime identity inspection — next
 
 Explore runtime and deployment inspection with explicit boundaries around network access and credentials.

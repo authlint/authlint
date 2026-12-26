@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.7.1] - 2026-12-26
+
+### Documentation
+
+- Documented the GitHub Actions Marketplace publication path and current
+  platform support.
+- Added a project Code of Conduct and corrected stale v0.1 configuration text.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

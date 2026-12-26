@@ -1,6 +1,6 @@
 # Configuration
 
-AuthLint v0.1 uses JSON configuration. A configuration describes the identity policy against which a JWT is validated.
+AuthLint uses JSON configuration for the identity policy against which a JWT is validated.
 
 ```json
 {

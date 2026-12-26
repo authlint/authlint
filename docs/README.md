@@ -12,6 +12,7 @@ This directory contains user-facing documentation that is too detailed for the r
 - `session.md` — browser session security rules and examples
 - `rules.md` — rule catalog, severity, examples, and remediation
 - `ci.md` — CI usage and exit-code behavior
+- `marketplace.md` — publishing and consuming the AuthLint Action
 - `output.md` — terminal, JSON, and SARIF output contracts
 - `security-model.md` — trust boundaries, network access, and key handling
 - `provider-compatibility.md` — deterministic fixtures and live smoke-test guidance
