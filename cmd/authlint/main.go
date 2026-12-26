@@ -48,6 +48,23 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	}
 	flags := flag.NewFlagSet("authlint", flag.ContinueOnError)
 	flags.SetOutput(stderr)
+	flags.Usage = func() {
+		fmt.Fprintln(flags.Output(), "Usage:")
+		fmt.Fprintln(flags.Output(), "  authlint [flags]                         Validate a JWT")
+		fmt.Fprintln(flags.Output(), "  authlint init                            Generate a JWT policy")
+		fmt.Fprintln(flags.Output(), "  authlint oidc check                      Discover OIDC metadata and validate a JWT")
+		fmt.Fprintln(flags.Output(), "  authlint oidc inspect                    Inspect OIDC metadata without a JWT")
+		fmt.Fprintln(flags.Output(), "  authlint oauth check --config FILE      Lint an OAuth client policy")
+		fmt.Fprintln(flags.Output(), "  authlint authz check --config FILE      Lint an authorization policy")
+		fmt.Fprintln(flags.Output(), "  authlint session check --config FILE    Lint a session security policy")
+		fmt.Fprintln(flags.Output(), "")
+		fmt.Fprintln(flags.Output(), "Examples:")
+		fmt.Fprintln(flags.Output(), "  authlint init")
+		fmt.Fprintln(flags.Output(), "  authlint --token-file token.jwt --config authlint.json")
+		fmt.Fprintln(flags.Output(), "")
+		fmt.Fprintln(flags.Output(), "Flags:")
+		flags.PrintDefaults()
+	}
 	token := flags.String("token", "", "JWT string to validate")
 	tokenFile := flags.String("token-file", "", "file containing a JWT to validate")
 	configFile := flags.String("config", "", "JSON validation configuration")

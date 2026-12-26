@@ -4,6 +4,12 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.8.1] - 2026-12-26
+
+### Improved
+
+- Expanded root CLI help with all supported commands and first-run examples.
+
 ## [0.8.0] - 2026-12-26
 
 ### Added

@@ -41,6 +41,18 @@ func TestRunPrintsVersion(t *testing.T) {
 	}
 }
 
+func TestRunRootHelpListsCommands(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"--help"}, &stdout, &stderr); code != exitcode.Success {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	for _, command := range []string{"authlint init", "authlint oidc inspect", "authlint oauth check", "authlint authz check", "authlint session check"} {
+		if !strings.Contains(stderr.String(), command) {
+			t.Fatalf("help output missing %q: %s", command, stderr.String())
+		}
+	}
+}
+
 func TestRunOIDCHelpSucceeds(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	if code := run([]string{"oidc", "check", "--help"}, &stdout, &stderr); code != exitcode.Success {

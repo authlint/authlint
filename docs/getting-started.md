@@ -9,6 +9,12 @@ Download the archive for your operating system from the [latest GitHub
 release](https://github.com/authlint/authlint/releases), verify it with
 `checksums.txt`, and place the `authlint` binary on your `PATH`.
 
+After installation, see the complete command map with:
+
+```sh
+authlint --help
+```
+
 Build AuthLint from source:
 
 ```sh

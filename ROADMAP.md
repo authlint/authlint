@@ -89,6 +89,10 @@ Validate session lifetime, cookie, rotation, and invalidation policies.
 The next runtime slice should be chosen from real provider-compatibility
 feedback rather than expanding into an unrestricted endpoint scanner.
 
+## v0.8.x — CLI adoption maintenance — released as v0.8.1
+
+- Root help now exposes the complete command map and first-run examples.
+
 ## v0.9 — AI agents and MCP
 
 Address identity validation for agent and MCP ecosystems after the core policy and finding model is mature.
