@@ -93,9 +93,26 @@ feedback rather than expanding into an unrestricted endpoint scanner.
 
 - Root help now exposes the complete command map and first-run examples.
 
-## v0.9 — AI agents and MCP
+## v0.9 — Provider compatibility and policy bundles — next
 
-Address identity validation for agent and MCP ecosystems after the core policy and finding model is mature.
+Prioritize the work that makes AuthLint dependable in real repositories before
+adding a new ecosystem:
+
+- sanitized compatibility fixtures for commonly deployed OIDC/JWT shapes;
+- clearer provider-specific diagnostics without framework integrations;
+- a low-friction way to run multiple explicit policy checks in CI; and
+- configuration and output contracts that external contributors can extend
+  without guessing.
+
+This milestone should be driven by real compatibility reports, not by a growing
+vendor list.
+
+## v0.10 — AI agents and MCP — planned
+
+Address identity validation for agent and MCP ecosystems only after the core
+finding model, network boundaries, and CI workflows have real external usage.
+Start with explicit configuration checks and conservative trust boundaries; do
+not begin with runtime agent interception or a hosted control plane.
 
 ## v1.0 — Stable identity linting platform
 
