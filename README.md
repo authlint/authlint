@@ -17,7 +17,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.8.0 is the current public validator release.
+AuthLint v0.8.1 is the current public validator release.
 
 ## v0.1 scope
 
@@ -52,7 +52,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.8.0 release](https://github.com/authlint/authlint/releases/tag/v0.8.0), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.8.1 release](https://github.com/authlint/authlint/releases/tag/v0.8.1), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -61,7 +61,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.8.0
+go install github.com/authlint/authlint/cmd/authlint@v0.8.1
 ```
 
 The fastest path is:
@@ -134,9 +134,9 @@ Use AuthLint in a pull request with the first-party action:
 The action runs locally on the GitHub runner, verifies the release checksum,
 and can produce a SARIF report for code scanning. See [CI usage](docs/ci.md).
 
-AuthLint is also ready to publish in the [GitHub Actions
-Marketplace](docs/marketplace.md). Until the listing is approved, reference the
-repository directly as shown above.
+AuthLint is published in the [GitHub Actions
+Marketplace](https://github.com/marketplace/actions/authlint). The repository
+reference above remains the canonical version-pinned form.
 
 Try the credential-free [AuthLint demo workflow](.github/workflows/authlint-demo.yml)
 from the repository's Actions tab to see an intentional JWT finding become a
@@ -202,7 +202,7 @@ jobs:
 ```
 
 Policy files can also run as pre-commit hooks. Install AuthLint with `go install`
-and add `repo: https://github.com/authlint/authlint` at `rev: v0.8.0` in your
+and add `repo: https://github.com/authlint/authlint` at `rev: v0.8.1` in your
 `.pre-commit-config.yaml`.
 
 ## Project resources

@@ -11,6 +11,9 @@ Marketplace** banner, or the repository's release/action settings, to start the
 listing flow. Choose the **Continuous integration** category and keep the
 repository URL as the canonical source.
 
+AuthLint's current listing is available at
+<https://github.com/marketplace/actions/authlint>.
+
 The listing should point users to the current immutable release tag:
 
 ```yaml
