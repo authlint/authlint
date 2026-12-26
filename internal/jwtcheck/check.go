@@ -41,6 +41,14 @@ type jwk struct {
 	Y   string `json:"y"`
 }
 
+type keyNotFoundError struct {
+	kid string
+}
+
+func (e keyNotFoundError) Error() string {
+	return fmt.Sprintf("no verification key found for kid %q", e.kid)
+}
+
 // Validate checks a JWT and returns actionable findings. A returned error is
 // reserved for invalid AuthLint configuration or unavailable key material.
 func Validate(tokenString string, cfg config.Config) ([]finding.Finding, error) {
@@ -94,7 +102,7 @@ func Validate(tokenString string, cfg config.Config) ([]finding.Finding, error) 
 			}
 		}
 		if !ok {
-			return nil, fmt.Errorf("no verification key found for kid %q", kid)
+			return nil, keyNotFoundError{kid: kid}
 		}
 		return key, nil
 	}, parserOptions...)
@@ -201,6 +209,12 @@ func decodeInt(value string) (*big.Int, error) {
 
 func findingForError(err error) finding.Finding {
 	switch {
+	case errors.As(err, new(keyNotFoundError)):
+		var missing keyNotFoundError
+		if errors.As(err, &missing) {
+			return failure("JWT012", "Signing key was not found", missing.Error(), "A token must be verified against a trusted key from the configured JWKS; accepting an unknown key would break the issuer trust boundary.", "Refresh the trusted JWKS, check the token's kid, or issue the token with a currently published signing key.")
+		}
+		return failure("JWT012", "Signing key was not found", err.Error(), "A token must be verified against a trusted key from the configured JWKS; accepting an unknown key would break the issuer trust boundary.", "Refresh the trusted JWKS, check the token's kid, or issue the token with a currently published signing key.")
 	case errors.Is(err, jwt.ErrTokenExpired):
 		return failure("JWT007", "Token is expired", err.Error(), "Expired tokens can allow stale credentials to remain usable.", "Issue a fresh token or correct the token lifetime and clock configuration.")
 	case errors.Is(err, jwt.ErrTokenInvalidIssuer):

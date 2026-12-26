@@ -10,6 +10,7 @@ import (
 	"math/big"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -115,6 +116,42 @@ func TestValidateSelectsKeyByKID(t *testing.T) {
 	}
 	if len(findings) != 0 {
 		t.Fatalf("unexpected findings: %+v", findings)
+	}
+}
+
+func TestValidateReportsMissingSigningKeyByKID(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
+		"iss": "https://issuer.example",
+		"aud": "authlint",
+		"exp": time.Now().Add(time.Hour).Unix(),
+	})
+	token.Header["kid"] = "missing-key"
+	tokenString, err := token.SignedString(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	jwksPath := filepath.Join(t.TempDir(), "jwks.json")
+	writeRSAJWKS(t, jwksPath, map[string]*rsa.PublicKey{
+		"old-key":     &key.PublicKey,
+		"current-key": &key.PublicKey,
+	})
+	findings, err := Validate(tokenString, config.Config{
+		Issuer:    "https://issuer.example",
+		Audiences: []string{"authlint"},
+		JWKSFile:  jwksPath,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(findings) != 1 || findings[0].RuleID != "JWT012" || findings[0].Severity != finding.SeverityFailure {
+		t.Fatalf("unexpected findings: %+v", findings)
+	}
+	if !strings.Contains(findings[0].Message, "missing-key") {
+		t.Fatalf("finding does not identify missing kid: %+v", findings[0])
 	}
 }
 

@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Sanitized provider-shaped JWKS fixtures for RSA rotation metadata and EC
   P-256 keys.
 - Regression coverage for JWTs whose `aud` claim is an array.
+- A dedicated `JWT012` diagnostic when a token `kid` is absent from the trusted
+  JWKS.
 
 ## [0.8.2] - 2026-12-26
 
