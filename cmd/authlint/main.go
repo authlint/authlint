@@ -276,7 +276,7 @@ func runOAuth(args []string, stdout, stderr io.Writer) int {
 			return exitcode.ConfigurationError
 		}
 	} else {
-		output.Terminal(stdout, findings)
+		output.TerminalWithSuccess(stdout, findings, "OAuth policy passed AuthLint validation")
 	}
 	if *sarifOutput != "" {
 		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
@@ -319,7 +319,7 @@ func runAuthz(args []string, stdout, stderr io.Writer) int {
 			return exitcode.ConfigurationError
 		}
 	} else {
-		output.Terminal(stdout, findings)
+		output.TerminalWithSuccess(stdout, findings, "Authorization policy passed AuthLint validation")
 	}
 	if *sarifOutput != "" {
 		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
@@ -362,7 +362,7 @@ func runSession(args []string, stdout, stderr io.Writer) int {
 			return exitcode.ConfigurationError
 		}
 	} else {
-		output.Terminal(stdout, findings)
+		output.TerminalWithSuccess(stdout, findings, "Session policy passed AuthLint validation")
 	}
 	if *sarifOutput != "" {
 		if err := output.SARIFFile(*sarifOutput, findings); err != nil {

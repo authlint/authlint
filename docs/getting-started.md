@@ -3,6 +3,10 @@
 AuthLint is a local CLI. It does not need an account, hosted service, or
 application framework integration.
 
+The intended workflow is repeatable: commit an identity policy, run AuthLint in
+local hooks and CI, and review actionable findings as part of normal changes.
+It is not designed as a one-time migration scanner.
+
 ## Install
 
 Download the archive for your operating system from the [latest GitHub

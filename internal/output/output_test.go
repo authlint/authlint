@@ -1,6 +1,7 @@
 package output
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -9,6 +10,14 @@ import (
 
 	"github.com/authlint/authlint/internal/finding"
 )
+
+func TestTerminalWithSuccessUsesPolicyMessage(t *testing.T) {
+	var output bytes.Buffer
+	TerminalWithSuccess(&output, nil, "OAuth policy passed AuthLint validation")
+	if got := output.String(); got != "✓ OAuth policy passed AuthLint validation\n" {
+		t.Fatalf("unexpected output: %q", got)
+	}
+}
 
 func TestSARIFFileWritesActionableReportWithoutToken(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "results.sarif")

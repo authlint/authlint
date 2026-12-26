@@ -19,6 +19,19 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 AuthLint v0.8.1 is the current public validator release.
 
+## Run AuthLint continuously
+
+AuthLint is a development and CI guardrail, not a one-time repository scan:
+
+- run policy checks in pre-commit before configuration changes are committed;
+- validate representative non-production JWTs on pull requests and releases;
+- inspect OIDC provider metadata on a schedule to catch discovery drift; and
+- keep the policy files and expected claims reviewable in version control.
+
+Use the [GitHub Action](docs/ci.md) for pull requests and the [pre-commit
+hooks](docs/ci.md#pre-commit) for local policy feedback. Never commit production
+tokens or private keys; use sanitized fixtures or the CI secret manager.
+
 ## v0.1 scope
 
 The CLI validates JWTs supplied as:

@@ -120,8 +120,14 @@ func buildSARIF(findings []finding.Finding) sarifReport {
 }
 
 func Terminal(w io.Writer, findings []finding.Finding) {
+	TerminalWithSuccess(w, findings, "JWT passed AuthLint validation")
+}
+
+// TerminalWithSuccess renders findings and uses the supplied success message
+// when the check produces no findings.
+func TerminalWithSuccess(w io.Writer, findings []finding.Finding, successMessage string) {
 	if len(findings) == 0 {
-		fmt.Fprintln(w, "✓ JWT passed AuthLint validation")
+		fmt.Fprintln(w, "✓", successMessage)
 		return
 	}
 	for _, item := range findings {
