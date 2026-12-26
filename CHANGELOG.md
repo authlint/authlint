@@ -4,7 +4,7 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
-## [Unreleased]
+## [0.9.0] - 2026-12-26
 
 ### Added
 
@@ -15,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Regression coverage for JWTs whose `aud` claim is an array.
 - A dedicated `JWT012` diagnostic when a token `kid` is absent from the trusted
   JWKS.
+
+### Improved
+
+- Added a provider-specific missing-signing-key diagnostic with actionable
+  remediation.
+- Documented v0.9 policy, output, and provider-compatibility contracts.
 
 ## [0.8.2] - 2026-12-26
 

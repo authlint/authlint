@@ -94,7 +94,7 @@ feedback rather than expanding into an unrestricted endpoint scanner.
 - Root help now exposes the complete command map and first-run examples.
 - Current release examples and Action references use the immutable v0.8.2 tag.
 
-## v0.9 — Provider compatibility and policy bundles — next
+## v0.9 — Provider compatibility and policy bundles — released as v0.9.0
 
 Prioritize the work that makes AuthLint dependable in real repositories before
 adding a new ecosystem:
@@ -108,8 +108,8 @@ adding a new ecosystem:
 This milestone should be driven by real compatibility reports, not by a growing
 vendor list.
 
-The policy-bundle and sanitized-fixture slices are implemented on `main` and
-remain unreleased until the v0.9 compatibility surface is reviewed as a whole.
+The policy-bundle, sanitized-fixture, array-audience, and provider-specific
+diagnostic slices were reviewed together and released as v0.9.0.
 
 ## v0.10 — AI agents and MCP — planned
 
