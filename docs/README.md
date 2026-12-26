@@ -6,6 +6,7 @@ This directory contains user-facing documentation that is too detailed for the r
 
 - `getting-started.md` — installation and first validation
 - `configuration.md` — configuration reference and secure defaults
+- `../schemas/` — JSON Schemas for editor completion and policy shape validation
 - `oidc.md` — OIDC discovery behavior and trust boundaries
 - `oauth.md` — OAuth client policy rules and examples
 - `authorization.md` — RBAC policy rules and examples

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/authlint.schema.json",
+  "title": "AuthLint JWT policy",
+  "description": "Policy used to validate a JWT with AuthLint.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "issuer": { "type": "string", "format": "uri" },
+    "audiences": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "jwks_file": { "type": "string", "minLength": 1 },
+    "jwks_url": { "type": "string", "format": "uri" },
+    "allowed_algorithms": {
+      "type": "array",
+      "items": {
+        "enum": ["RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"]
+      },
+      "uniqueItems": true
+    },
+    "required": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exp": { "type": "boolean" },
+        "iss": { "type": "boolean" },
+        "aud": { "type": "boolean" }
+      }
+    },
+    "clock_skew_seconds": { "type": "integer", "minimum": 0 }
+  },
+  "not": { "required": ["jwks_file", "jwks_url"] }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/session.schema.json",
+  "title": "AuthLint session security policy",
+  "description": "Browser session security policy checked by AuthLint.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "cookie": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "secure": { "type": "boolean" },
+        "http_only": { "type": "boolean" },
+        "same_site": { "enum": ["", "Lax", "Strict", "None", "lax", "strict", "none"] },
+        "domain": { "type": "string" }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idle_timeout_seconds": { "type": "integer", "minimum": 0 },
+        "absolute_timeout_seconds": { "type": "integer", "minimum": 0 },
+        "rotate_on_login": { "type": "boolean" },
+        "rotate_on_privilege_change": { "type": "boolean" },
+        "invalidate_on_logout": { "type": "boolean" }
+      }
+    },
+    "csrf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -2,6 +2,22 @@
 
 AuthLint uses JSON configuration for the identity policy against which a JWT is validated.
 
+Editor support is available through the versioned policy schemas in
+[`schemas/`](../schemas/). Add a `$schema` property to a policy to enable
+completion and typo detection in editors that support JSON Schema:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/authlint.schema.json",
+  "issuer": "https://issuer.example",
+  "audiences": ["my-service"]
+}
+```
+
+The repository also includes schemas for OAuth, authorization, and session
+policies. Schema validation improves editing feedback; AuthLint remains the
+source of truth for security findings and exit codes.
+
 ```json
 {
   "issuer": "https://issuer.example",
