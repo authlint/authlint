@@ -1,0 +1,7 @@
+repos:
+  - repo: https://github.com/authlint/authlint
+    rev: v0.8.1
+    hooks:
+      - id: authlint-oauth
+      - id: authlint-authz
+      - id: authlint-session
