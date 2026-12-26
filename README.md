@@ -84,6 +84,19 @@ authlint init
 authlint --token "$JWT" --config ./authlint.json
 ```
 
+Want to see AuthLint run before connecting an identity provider? Use the
+intentionally invalid, credential-free fixture:
+
+```sh
+bin/authlint \
+  --token-file ./examples/invalid-none.jwt \
+  --config ./examples/demo-policy.json
+```
+
+It should return exit code `2` and report the `alg=none` finding. You can also
+run the [credential-free demo workflow](https://github.com/authlint/authlint/actions/workflows/authlint-demo.yml)
+from the Actions tab; it creates a SARIF artifact without requiring a secret.
+
 Validate a token using the example policy:
 
 ```sh

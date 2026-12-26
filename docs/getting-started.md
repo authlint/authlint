@@ -62,6 +62,24 @@ Print the current build version with:
 bin/authlint --version
 ```
 
+## Try it without credentials
+
+You can see a complete diagnostic locally without a real token, identity
+provider, or network request. The repository includes an intentionally invalid
+fixture that demonstrates the `alg=none` finding:
+
+```sh
+bin/authlint \
+  --token-file ./examples/invalid-none.jwt \
+  --config ./examples/demo-policy.json
+```
+
+This command is expected to return exit code `2` because the fixture contains a
+validation failure. For a hosted CI example, open the [credential-free demo
+workflow](https://github.com/authlint/authlint/actions/workflows/authlint-demo.yml)
+and choose **Run workflow**. It produces terminal output and a SARIF artifact
+without requiring a secret.
+
 ## Validate a real token
 
 You need three inputs:
