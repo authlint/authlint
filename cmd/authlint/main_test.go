@@ -65,6 +65,21 @@ func TestRunOAuthCheckRendersFindings(t *testing.T) {
 	}
 }
 
+func TestRunAuthzCheckRendersFindings(t *testing.T) {
+	configPath := filepath.Join(t.TempDir(), "authz.json")
+	if err := os.WriteFile(configPath, []byte(`{"default_role":"missing","roles":[{"name":"admin","permissions":["*"]}],"assignments":[{"subject":"svc","roles":["missing"]}]}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"authz", "check", "--config", configPath, "--json"}, &stdout, &stderr)
+	if code != exitcode.Failures {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), `"rule_id": "AUTHZ007"`) || !strings.Contains(stdout.String(), `"rule_id": "AUTHZ010"`) {
+		t.Fatalf("unexpected findings: %s", stdout.String())
+	}
+}
+
 func TestRunRendersJSONAndReturnsFailure(t *testing.T) {
 	dir := t.TempDir()
 	configPath := filepath.Join(dir, "config.json")

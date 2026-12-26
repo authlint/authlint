@@ -49,11 +49,16 @@ Inspect OAuth-related configuration and endpoints without requiring framework-sp
 - PKCE requirements for public clients
 - Confidential-client token endpoint authentication checks
 
-## v0.5 — Authorization policy
+## v0.5 — Authorization policy — released as v0.5.0
 
 Introduce policy validation for RBAC and related authorization models after the diagnostic model has proven itself on JWT and OIDC.
 
-## v0.6 — Session security
+- Static RBAC policy checks
+- Role inheritance cycle detection
+- Unknown role and assignment detection
+- Wildcard and dead-role diagnostics
+
+## v0.6 — Session security — next
 
 Validate session lifetime, cookie, rotation, and invalidation policies.
 

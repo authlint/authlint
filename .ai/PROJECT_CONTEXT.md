@@ -6,7 +6,7 @@ The current project website is [authlint.dev](http://authlint.dev/).
 
 Its long-term goal is to be the ESLint for identity security. The product should help developers find authentication, authorization, and identity mistakes before production.
 
-The repository has released v0.4.0. The first product is a framework-agnostic CLI that validates JWT strings and files using explicit policy files. It does not analyze source code or integrate with application frameworks. The immediate focus is authorization policy, provider compatibility, and a five-minute first-run experience.
+The repository has released v0.5.0. The first product is a framework-agnostic CLI that validates JWTs and lints identity policy files. It does not analyze source code or integrate with application frameworks. The immediate focus is session security, provider compatibility, and a five-minute first-run experience.
 
 Primary quality goals are developer experience, speed, small binaries, actionable diagnostics, stable CI behavior, minimal dependencies, and long-term maintainability.
 

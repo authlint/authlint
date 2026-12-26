@@ -16,7 +16,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.3.0 is the current public validator release.
+AuthLint v0.5.0 is the current public validator release.
 
 ## v0.1 scope
 
@@ -51,7 +51,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.3.0 release](https://github.com/authlint/authlint/releases/tag/v0.3.0), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.5.0 release](https://github.com/authlint/authlint/releases/tag/v0.5.0), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -60,7 +60,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.3.0
+go install github.com/authlint/authlint/cmd/authlint@v0.5.0
 ```
 
 The fastest path is:
@@ -161,6 +161,18 @@ authlint oauth check --config ./oauth.json --json
 
 The first OAuth rules cover redirect URI safety, implicit and password grants,
 PKCE, and confidential-client authentication. See [OAuth configuration](docs/oauth.md).
+
+## Authorization policy
+
+Lint a framework-agnostic RBAC policy:
+
+```sh
+authlint authz check --config ./authz.json --json
+```
+
+The first authorization rules catch duplicate roles, unknown assignments,
+inheritance cycles, dead roles, and wildcard permissions. See
+[Authorization policy](docs/authorization.md).
 
 ## Project resources
 

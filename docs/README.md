@@ -8,6 +8,7 @@ This directory contains user-facing documentation that is too detailed for the r
 - `configuration.md` — configuration reference and secure defaults
 - `oidc.md` — OIDC discovery behavior and trust boundaries
 - `oauth.md` — OAuth client policy rules and examples
+- `authorization.md` — RBAC policy rules and examples
 - `rules.md` — rule catalog, severity, examples, and remediation
 - `output.md` — terminal and JSON contracts
 - `ci.md` — CI usage and exit-code behavior
