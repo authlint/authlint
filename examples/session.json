@@ -1,0 +1,18 @@
+{
+  "cookie": {
+    "secure": true,
+    "http_only": true,
+    "same_site": "Lax",
+    "domain": "app.example.com"
+  },
+  "session": {
+    "idle_timeout_seconds": 1800,
+    "absolute_timeout_seconds": 28800,
+    "rotate_on_login": true,
+    "rotate_on_privilege_change": true,
+    "invalidate_on_logout": true
+  },
+  "csrf": {
+    "required": true
+  }
+}

@@ -58,11 +58,17 @@ Introduce policy validation for RBAC and related authorization models after the 
 - Unknown role and assignment detection
 - Wildcard and dead-role diagnostics
 
-## v0.6 — Session security — next
+## v0.6 — Session security — released as v0.6.0
 
 Validate session lifetime, cookie, rotation, and invalidation policies.
 
-## v0.7 — Additional CI integrations
+- Secure and HttpOnly cookie checks
+- SameSite and cookie-domain checks
+- Idle and absolute timeout checks
+- Session-ID rotation and logout invalidation checks
+- CSRF requirement checks
+
+## v0.7 — Additional CI integrations — next
 
 Add SARIF and GitHub Action support once rule IDs, severities, and JSON output are stable.
 

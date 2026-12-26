@@ -80,6 +80,21 @@ func TestRunAuthzCheckRendersFindings(t *testing.T) {
 	}
 }
 
+func TestRunSessionCheckRendersFindings(t *testing.T) {
+	configPath := filepath.Join(t.TempDir(), "session.json")
+	if err := os.WriteFile(configPath, []byte(`{"cookie":{"secure":false},"session":{},"csrf":{"required":false}}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"session", "check", "--config", configPath, "--json"}, &stdout, &stderr)
+	if code != exitcode.Failures {
+		t.Fatalf("got exit code %d, stderr: %s", code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), `"rule_id": "SESSION001"`) || !strings.Contains(stdout.String(), `"rule_id": "SESSION012"`) {
+		t.Fatalf("unexpected findings: %s", stdout.String())
+	}
+}
+
 func TestRunRendersJSONAndReturnsFailure(t *testing.T) {
 	dir := t.TempDir()
 	configPath := filepath.Join(dir, "config.json")

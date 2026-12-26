@@ -16,7 +16,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.5.1 is the current public validator release.
+AuthLint v0.6.0 is the current public validator release.
 
 ## v0.1 scope
 
@@ -51,7 +51,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.5.1 release](https://github.com/authlint/authlint/releases/tag/v0.5.1), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.6.0 release](https://github.com/authlint/authlint/releases/tag/v0.6.0), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -60,7 +60,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.5.1
+go install github.com/authlint/authlint/cmd/authlint@v0.6.0
 ```
 
 The fastest path is:
@@ -123,7 +123,7 @@ Use AuthLint in a pull request with the first-party action:
 
 ```yaml
 - name: Validate identity token
-  uses: authlint/authlint@v0.5.1
+  uses: authlint/authlint@v0.6.0
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -173,6 +173,18 @@ authlint authz check --config ./authz.json --json
 The first authorization rules catch duplicate roles, unknown assignments,
 inheritance cycles, dead roles, and wildcard permissions. See
 [Authorization policy](docs/authorization.md).
+
+## Session security
+
+Lint a framework-agnostic browser-session policy:
+
+```sh
+authlint session check --config ./session.json --json
+```
+
+The first session rules cover cookie flags, timeout boundaries, session ID
+rotation, logout invalidation, and CSRF requirements. See
+[Session security](docs/session.md).
 
 ## Project resources
 

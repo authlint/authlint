@@ -17,7 +17,7 @@ AuthLint provides a first-party GitHub Action for Linux and macOS runners:
 
 ```yaml
 - name: Run AuthLint
-  uses: authlint/authlint@v0.5.1
+  uses: authlint/authlint@v0.6.0
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json

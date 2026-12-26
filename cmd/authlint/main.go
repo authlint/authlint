@@ -17,6 +17,7 @@ import (
 	"github.com/authlint/authlint/internal/oauthcheck"
 	"github.com/authlint/authlint/internal/oidcdiscovery"
 	"github.com/authlint/authlint/internal/output"
+	"github.com/authlint/authlint/internal/sessioncheck"
 )
 
 var version = "dev"
@@ -41,6 +42,9 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	}
 	if len(args) > 0 && args[0] == "authz" {
 		return runAuthz(args[1:], stdout, stderr)
+	}
+	if len(args) > 0 && args[0] == "session" {
+		return runSession(args[1:], stdout, stderr)
 	}
 	flags := flag.NewFlagSet("authlint", flag.ContinueOnError)
 	flags.SetOutput(stderr)
@@ -258,6 +262,49 @@ func runAuthz(args []string, stdout, stderr io.Writer) int {
 		return exitcode.ConfigurationError
 	}
 	findings := authzcheck.Check(cfg)
+	if *jsonOutput {
+		if err := output.JSON(stdout, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write JSON output:", err)
+			return exitcode.ConfigurationError
+		}
+	} else {
+		output.Terminal(stdout, findings)
+	}
+	if *sarifOutput != "" {
+		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write SARIF output:", err)
+			return exitcode.ConfigurationError
+		}
+	}
+	return resultCode(findings)
+}
+
+func runSession(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] != "check" {
+		fmt.Fprintln(stderr, "error: use `authlint session check`")
+		return exitcode.ConfigurationError
+	}
+	flags := flag.NewFlagSet("authlint session check", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	configFile := flags.String("config", "", "JSON session security policy")
+	jsonOutput := flags.Bool("json", false, "emit JSON findings")
+	sarifOutput := flags.String("sarif", "", "write SARIF findings to this file")
+	if err := flags.Parse(args[1:]); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
+		return exitcode.ConfigurationError
+	}
+	if *configFile == "" {
+		fmt.Fprintln(stderr, "error: --config is required")
+		return exitcode.ConfigurationError
+	}
+	cfg, err := sessioncheck.Load(*configFile)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	findings := sessioncheck.Check(cfg)
 	if *jsonOutput {
 		if err := output.JSON(stdout, findings); err != nil {
 			fmt.Fprintln(stderr, "error: write JSON output:", err)

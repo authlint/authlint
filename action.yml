@@ -10,7 +10,7 @@ inputs:
   version:
     description: AuthLint release to run
     required: false
-    default: v0.5.1
+    default: v0.6.0
   token:
     description: JWT value to validate; prefer token-file when possible
     required: false
