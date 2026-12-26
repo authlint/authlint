@@ -220,7 +220,7 @@ and add `repo: https://github.com/authlint/authlint` at `rev: v0.8.1` in your
 
 ## Project resources
 
-- Website: [authlint.dev](http://authlint.dev/)
+- Website: [authlint.dev](https://authlint.dev/)
 - GitHub: [github.com/authlint/authlint](https://github.com/authlint/authlint)
 - [Vision](VISION.md)
 - [Roadmap](ROADMAP.md)

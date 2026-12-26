@@ -2,7 +2,7 @@
 
 AuthLint is an open-source Go project in the `authlint` GitHub organization: [github.com/authlint/authlint](https://github.com/authlint/authlint).
 
-The current project website is [authlint.dev](http://authlint.dev/).
+The current project website is [authlint.dev](https://authlint.dev/).
 
 Its long-term goal is to be the ESLint for identity security. The product should help developers find authentication, authorization, and identity mistakes before production.
 
