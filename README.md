@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/authlint/authlint/actions/workflows/ci.yml/badge.svg)](https://github.com/authlint/authlint/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/authlint/authlint?display_name=tag)](https://github.com/authlint/authlint/releases)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-AuthLint-2088ff?logo=github)](https://github.com/marketplace/actions/authlint)
 [![License](https://img.shields.io/github/license/authlint/authlint)](LICENSE)
 
 AuthLint is a fast, framework-agnostic developer tool for finding authentication, authorization, and identity problems before they reach production.

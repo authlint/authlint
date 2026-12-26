@@ -70,3 +70,18 @@ func TestDiscoverRejectsInsecureRemoteJWKS(t *testing.T) {
 		t.Fatal("expected insecure JWKS error")
 	}
 }
+
+func TestDiscoverRejectsRedirects(t *testing.T) {
+	var target *httptest.Server
+	target = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprintf(w, `{"issuer":%q,"jwks_uri":%q}`, target.URL, target.URL+"/keys")
+	}))
+	defer target.Close()
+
+	redirect := httptest.NewServer(http.RedirectHandler(target.URL, http.StatusFound))
+	defer redirect.Close()
+
+	if _, err := Discover(redirect.URL); err == nil {
+		t.Fatal("expected redirect to be rejected")
+	}
+}
