@@ -80,9 +80,14 @@ Validate session lifetime, cookie, rotation, and invalidation policies.
 - Code of Conduct for external contributors
 - Installation and configuration documentation cleanup
 
-## v0.8 — Runtime identity inspection — next
+## v0.8 — Runtime identity inspection — released as v0.8.0
 
-Explore runtime and deployment inspection with explicit boundaries around network access and credentials.
+- Bounded OIDC provider metadata inspection without requiring a JWT
+- Explicit HTTPS/loopback, issuer-equality, redirect, and endpoint checks
+- JSON metadata output for provider compatibility checks
+
+The next runtime slice should be chosen from real provider-compatibility
+feedback rather than expanding into an unrestricted endpoint scanner.
 
 ## v0.9 — AI agents and MCP
 

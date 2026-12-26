@@ -13,7 +13,9 @@ import (
 
 const requestTimeout = 10 * time.Second
 
-type metadata struct {
+// Metadata is the trusted subset of an OpenID Provider configuration document
+// that AuthLint uses for validation.
+type Metadata struct {
 	Issuer  string `json:"issuer"`
 	JWKSURI string `json:"jwks_uri"`
 }
@@ -21,9 +23,20 @@ type metadata struct {
 // Discover fetches and validates an OpenID Provider configuration document.
 // The returned issuer and JWKS URI are safe to pass into JWT validation.
 func Discover(issuer string) (string, error) {
+	document, err := Inspect(issuer)
+	if err != nil {
+		return "", err
+	}
+	return document.JWKSURI, nil
+}
+
+// Inspect fetches and validates an OpenID Provider configuration document.
+// It intentionally returns only metadata that has passed AuthLint's trust
+// boundary checks; it does not infer trust from the document's issuer value.
+func Inspect(issuer string) (Metadata, error) {
 	issuer = strings.TrimSpace(issuer)
 	if _, err := parseIssuer(issuer); err != nil {
-		return "", err
+		return Metadata{}, err
 	}
 	discoveryURL := strings.TrimRight(issuer, "/") + "/.well-known/openid-configuration"
 	client := &http.Client{
@@ -34,29 +47,29 @@ func Discover(issuer string) (string, error) {
 	}
 	response, err := client.Get(discoveryURL)
 	if err != nil {
-		return "", fmt.Errorf("fetch OIDC discovery: %w", err)
+		return Metadata{}, fmt.Errorf("fetch OIDC discovery: %w", err)
 	}
 	defer response.Body.Close()
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return "", fmt.Errorf("OIDC discovery returned HTTP %d", response.StatusCode)
+		return Metadata{}, fmt.Errorf("OIDC discovery returned HTTP %d", response.StatusCode)
 	}
-	var document metadata
+	var document Metadata
 	if err := json.NewDecoder(response.Body).Decode(&document); err != nil {
-		return "", fmt.Errorf("parse OIDC discovery: %w", err)
+		return Metadata{}, fmt.Errorf("parse OIDC discovery: %w", err)
 	}
 	if document.Issuer == "" {
-		return "", errors.New("OIDC discovery is missing issuer")
+		return Metadata{}, errors.New("OIDC discovery is missing issuer")
 	}
 	if document.Issuer != issuer {
-		return "", fmt.Errorf("OIDC discovery issuer %q does not match requested issuer %q", document.Issuer, issuer)
+		return Metadata{}, fmt.Errorf("OIDC discovery issuer %q does not match requested issuer %q", document.Issuer, issuer)
 	}
 	if document.JWKSURI == "" {
-		return "", errors.New("OIDC discovery is missing jwks_uri")
+		return Metadata{}, errors.New("OIDC discovery is missing jwks_uri")
 	}
 	if err := validateJWKSURI(document.JWKSURI); err != nil {
-		return "", err
+		return Metadata{}, err
 	}
-	return document.JWKSURI, nil
+	return document, nil
 }
 
 func parseIssuer(value string) (*url.URL, error) {

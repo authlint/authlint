@@ -112,9 +112,12 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 }
 
 func runOIDC(args []string, stdout, stderr io.Writer) int {
-	if len(args) == 0 || args[0] != "check" {
-		fmt.Fprintln(stderr, "error: use `authlint oidc check`")
+	if len(args) == 0 || (args[0] != "check" && args[0] != "inspect") {
+		fmt.Fprintln(stderr, "error: use `authlint oidc check` or `authlint oidc inspect`")
 		return exitcode.ConfigurationError
+	}
+	if args[0] == "inspect" {
+		return runOIDCInspect(args[1:], stdout, stderr)
 	}
 	flags := flag.NewFlagSet("authlint oidc check", flag.ContinueOnError)
 	flags.SetOutput(stderr)
@@ -180,6 +183,37 @@ func runOIDC(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 	return resultCode(findings)
+}
+
+func runOIDCInspect(args []string, stdout, stderr io.Writer) int {
+	flags := flag.NewFlagSet("authlint oidc inspect", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	issuer := flags.String("issuer", "", "trusted OpenID issuer")
+	jsonOutput := flags.Bool("json", false, "emit discovered metadata as JSON")
+	if err := flags.Parse(args); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
+		return exitcode.ConfigurationError
+	}
+	if *issuer == "" {
+		fmt.Fprintln(stderr, "error: --issuer is required")
+		return exitcode.ConfigurationError
+	}
+	document, err := oidcdiscovery.Inspect(*issuer)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	if *jsonOutput {
+		if err := output.JSONValue(stdout, document); err != nil {
+			fmt.Fprintln(stderr, "error: write JSON output:", err)
+			return exitcode.ConfigurationError
+		}
+		return exitcode.Success
+	}
+	fmt.Fprintf(stdout, "✓ OIDC provider passed AuthLint inspection\n  Issuer: %s\n  JWKS:   %s\n", document.Issuer, document.JWKSURI)
+	return exitcode.Success
 }
 
 func splitCSV(value string) []string {

@@ -16,6 +16,14 @@ func JSON(w io.Writer, findings []finding.Finding) error {
 	return encoder.Encode(findings)
 }
 
+// JSONValue writes a structured non-finding result using the same stable JSON
+// formatting as the findings output.
+func JSONValue(w io.Writer, value any) error {
+	encoder := json.NewEncoder(w)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(value)
+}
+
 // SARIFFile writes findings in SARIF 2.1.0 format. The JWT itself is never
 // included in the report.
 func SARIFFile(path string, findings []finding.Finding) error {

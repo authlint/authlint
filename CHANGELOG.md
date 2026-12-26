@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.8.0] - 2026-12-26
+
+### Added
+
+- `authlint oidc inspect` for bounded provider metadata validation without a JWT.
+- JSON output for trusted issuer and JWKS metadata.
+- OIDC provider inspection ADR and documentation.
+
 ## [0.7.1] - 2026-12-26
 
 ### Documentation

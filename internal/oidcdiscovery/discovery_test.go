@@ -26,6 +26,22 @@ func TestDiscoverReturnsJWKSURIForMatchingIssuer(t *testing.T) {
 	}
 }
 
+func TestInspectReturnsTrustedMetadata(t *testing.T) {
+	var server *httptest.Server
+	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprintf(w, `{"issuer":%q,"jwks_uri":%q}`, server.URL, server.URL+"/keys")
+	}))
+	defer server.Close()
+
+	document, err := Inspect(server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if document.Issuer != server.URL || document.JWKSURI != server.URL+"/keys" {
+		t.Fatalf("unexpected metadata: %+v", document)
+	}
+}
+
 func TestDiscoverRejectsIssuerMismatch(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		fmt.Fprintf(w, `{"issuer":"https://wrong.example","jwks_uri":"https://keys.example"}`)

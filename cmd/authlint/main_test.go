@@ -6,6 +6,7 @@ import (
 	"crypto/rsa"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"math/big"
 	"net/http"
 	"net/http/httptest"
@@ -144,8 +145,38 @@ func TestRunOIDCRequiresSubcommand(t *testing.T) {
 	if code := run([]string{"oidc"}, &stdout, &stderr); code != exitcode.ConfigurationError {
 		t.Fatalf("got exit code %d", code)
 	}
-	if !strings.Contains(stderr.String(), "oidc check") {
+	if !strings.Contains(stderr.String(), "oidc check") || !strings.Contains(stderr.String(), "oidc inspect") {
 		t.Fatalf("unexpected error: %q", stderr.String())
+	}
+}
+
+func TestRunOIDCInspectRequiresIssuer(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"oidc", "inspect"}, &stdout, &stderr); code != exitcode.ConfigurationError {
+		t.Fatalf("got exit code %d", code)
+	}
+	if !strings.Contains(stderr.String(), "--issuer is required") {
+		t.Fatalf("unexpected error: %q", stderr.String())
+	}
+}
+
+func TestRunOIDCInspectRendersMetadata(t *testing.T) {
+	var server *httptest.Server
+	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/.well-known/openid-configuration" {
+			t.Fatalf("unexpected discovery path: %s", r.URL.Path)
+		}
+		fmt.Fprintf(w, `{"issuer":%q,"jwks_uri":%q}`, server.URL, server.URL+"/keys")
+	}))
+	defer server.Close()
+
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"oidc", "inspect", "--issuer", server.URL, "--json"}, &stdout, &stderr)
+	if code != exitcode.Success {
+		t.Fatalf("got exit code %d, stdout=%s stderr=%s", code, stdout.String(), stderr.String())
+	}
+	if !strings.Contains(stdout.String(), `"issuer": "`+server.URL+`"`) || !strings.Contains(stdout.String(), `"jwks_uri": "`+server.URL+`/keys"`) {
+		t.Fatalf("unexpected metadata: %s", stdout.String())
 	}
 }
 

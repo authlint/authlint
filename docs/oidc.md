@@ -1,7 +1,24 @@
-# OIDC Discovery
+# OIDC Discovery and Inspection
 
-AuthLint v0.3 can resolve an OpenID Connect provider's metadata and JWKS URI
+AuthLint can resolve an OpenID Connect provider's metadata and JWKS URI
 without requiring users to copy the JWKS URL into a policy file.
+
+## Inspect provider metadata
+
+Use `inspect` when you want to validate a provider's discovery document without
+handling a JWT:
+
+```sh
+authlint oidc inspect \
+  --issuer https://issuer.example.com \
+  --json
+```
+
+The command returns the trusted issuer and JWKS URI as a small JSON object, or a
+human-readable success message. It exits with code `3` for network, parsing, or
+trust-boundary errors. It does not accept or transmit a token.
+
+## Validate a token
 
 ```sh
 authlint oidc check \
