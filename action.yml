@@ -110,8 +110,13 @@ runs:
         else
           config_path="$GITHUB_WORKSPACE/$AUTHLINT_CONFIG"
         fi
+        # GitHub runs composite shell steps with `-e`; capture AuthLint's
+        # documented finding exit codes so SARIF is still available to the
+        # following upload step.
+        set +e
         "$AUTHLINT_BIN" "${token_args[@]}" --config "$config_path" --sarif "$sarif_path"
         status=$?
+        set -e
         echo "sarif-file=$sarif_path" >> "$GITHUB_OUTPUT"
         echo "exit-code=$status" >> "$GITHUB_OUTPUT"
         if [ "$status" -ne 0 ] && [ "$AUTHLINT_FAIL_ON_FINDINGS" = "true" ]; then
