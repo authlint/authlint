@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.7.0] - 2026-12-26
+
+### Added
+
+- Reusable JWT-validation GitHub workflow.
+- Pre-commit hooks for OAuth, authorization, and session policies.
+- CI integration documentation for reusable workflows and pre-commit.
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

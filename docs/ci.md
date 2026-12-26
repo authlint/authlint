@@ -17,7 +17,7 @@ AuthLint provides a first-party GitHub Action for Linux and macOS runners:
 
 ```yaml
 - name: Run AuthLint
-  uses: authlint/authlint@v0.6.0
+  uses: authlint/authlint@v0.7.0
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -39,6 +39,38 @@ findings:
 
 The complete credential-free demonstration is in
 `.github/workflows/authlint-demo.yml`; run it manually from the Actions tab.
+
+## Reusable workflow
+
+Repositories can call AuthLint without copying the download and SARIF steps:
+
+```yaml
+jobs:
+  identity:
+    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.7.0
+    secrets:
+      jwt: ${{ secrets.TEST_JWT }}
+```
+
+The reusable workflow uploads SARIF and then fails the job when AuthLint reports
+warnings, failures, or runtime errors.
+
+## Pre-commit
+
+AuthLint includes hooks for policy files:
+
+```yaml
+repos:
+  - repo: https://github.com/authlint/authlint
+    rev: v0.7.0
+    hooks:
+      - id: authlint-oauth
+      - id: authlint-authz
+      - id: authlint-session
+```
+
+These hooks use the locally installed `authlint` binary and never send policy
+files to a hosted service.
 
 ## Using AuthLint in CI
 

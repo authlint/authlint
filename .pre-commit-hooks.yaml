@@ -1,0 +1,23 @@
+- id: authlint-oauth
+  name: AuthLint OAuth policy
+  description: Lint an OAuth policy with AuthLint
+  entry: authlint oauth check --config
+  language: system
+  files: (^|/)(oauth|oauth-policy)\.json$
+  pass_filenames: true
+
+- id: authlint-authz
+  name: AuthLint authorization policy
+  description: Lint an RBAC policy with AuthLint
+  entry: authlint authz check --config
+  language: system
+  files: (^|/)(authz|authorization)\.json$
+  pass_filenames: true
+
+- id: authlint-session
+  name: AuthLint session policy
+  description: Lint a session policy with AuthLint
+  entry: authlint session check --config
+  language: system
+  files: (^|/)(session|session-security)\.json$
+  pass_filenames: true

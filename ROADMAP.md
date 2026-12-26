@@ -68,11 +68,13 @@ Validate session lifetime, cookie, rotation, and invalidation policies.
 - Session-ID rotation and logout invalidation checks
 - CSRF requirement checks
 
-## v0.7 — Additional CI integrations — next
+## v0.7 — Additional CI integrations — released as v0.7.0
 
-Add SARIF and GitHub Action support once rule IDs, severities, and JSON output are stable.
+- Reusable JWT-validation workflow
+- Pre-commit hooks for OAuth, authorization, and session policies
+- SARIF and GitHub Action adoption documentation
 
-## v0.8 — Runtime identity inspection
+## v0.8 — Runtime identity inspection — next
 
 Explore runtime and deployment inspection with explicit boundaries around network access and credentials.
 

@@ -1,0 +1,45 @@
+name: AuthLint JWT validation
+
+on:
+  workflow_call:
+    inputs:
+      config:
+        description: Path to the AuthLint JWT policy
+        required: false
+        type: string
+        default: authlint.json
+    secrets:
+      jwt:
+        description: JWT to validate
+        required: true
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  authlint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run AuthLint
+        id: authlint
+        uses: authlint/authlint@v0.7.0
+        continue-on-error: true
+        with:
+          token: ${{ secrets.jwt }}
+          config: ${{ inputs.config }}
+          sarif-file: authlint-results.sarif
+
+      - name: Upload AuthLint SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: authlint-results.sarif
+
+      - name: Enforce AuthLint result
+        if: steps.authlint.outcome == 'failure'
+        shell: bash
+        run: exit 1

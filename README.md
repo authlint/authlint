@@ -16,7 +16,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.6.0 is the current public validator release.
+AuthLint v0.7.0 is the current public validator release.
 
 ## v0.1 scope
 
@@ -51,7 +51,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.6.0 release](https://github.com/authlint/authlint/releases/tag/v0.6.0), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.7.0 release](https://github.com/authlint/authlint/releases/tag/v0.7.0), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -60,7 +60,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.6.0
+go install github.com/authlint/authlint/cmd/authlint@v0.7.0
 ```
 
 The fastest path is:
@@ -123,7 +123,7 @@ Use AuthLint in a pull request with the first-party action:
 
 ```yaml
 - name: Validate identity token
-  uses: authlint/authlint@v0.6.0
+  uses: authlint/authlint@v0.7.0
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -185,6 +185,20 @@ authlint session check --config ./session.json --json
 The first session rules cover cookie flags, timeout boundaries, session ID
 rotation, logout invalidation, and CSRF requirements. See
 [Session security](docs/session.md).
+
+For reusable JWT validation, call AuthLint from another workflow:
+
+```yaml
+jobs:
+  identity:
+    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.7.0
+    secrets:
+      jwt: ${{ secrets.TEST_JWT }}
+```
+
+Policy files can also run as pre-commit hooks. Install AuthLint with `go install`
+and add `repo: https://github.com/authlint/authlint` at `rev: v0.7.0` in your
+`.pre-commit-config.yaml`.
 
 ## Project resources
 

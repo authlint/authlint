@@ -11,7 +11,6 @@ This directory contains user-facing documentation that is too detailed for the r
 - `authorization.md` — RBAC policy rules and examples
 - `session.md` — browser session security rules and examples
 - `rules.md` — rule catalog, severity, examples, and remediation
-- `output.md` — terminal and JSON contracts
 - `ci.md` — CI usage and exit-code behavior
 - `output.md` — terminal, JSON, and SARIF output contracts
 - `security-model.md` — trust boundaries, network access, and key handling
