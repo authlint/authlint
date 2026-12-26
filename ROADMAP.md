@@ -89,9 +89,10 @@ Validate session lifetime, cookie, rotation, and invalidation policies.
 The next runtime slice should be chosen from real provider-compatibility
 feedback rather than expanding into an unrestricted endpoint scanner.
 
-## v0.8.x — CLI adoption maintenance — released as v0.8.1
+## v0.8.x — CLI adoption maintenance — released as v0.8.2
 
 - Root help now exposes the complete command map and first-run examples.
+- Current release examples and Action references use the immutable v0.8.2 tag.
 
 ## v0.9 — Provider compatibility and policy bundles — next
 

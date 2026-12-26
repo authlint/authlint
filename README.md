@@ -17,7 +17,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.8.1 is the current public validator release.
+AuthLint v0.8.2 is the current public validator release.
 
 ## Run AuthLint continuously
 
@@ -65,7 +65,7 @@ Source-code analysis, framework integrations, SARIF, GitHub annotations, and adv
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.8.1 release](https://github.com/authlint/authlint/releases/tag/v0.8.1), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.8.2 release](https://github.com/authlint/authlint/releases/tag/v0.8.2), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -74,7 +74,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.8.1
+go install github.com/authlint/authlint/cmd/authlint@v0.8.2
 ```
 
 The fastest path is:
@@ -137,7 +137,7 @@ Use AuthLint in a pull request with the first-party action:
 
 ```yaml
 - name: Validate identity token
-  uses: authlint/authlint@v0.8.0
+  uses: authlint/authlint@v0.8.2
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -157,17 +157,18 @@ SARIF result.
 
 ## OIDC discovery
 
-For an OpenID Connect issuer, AuthLint can discover the provider's metadata and
-JWKS endpoint while still requiring the trusted issuer and audience explicitly:
+For an OpenID Connect issuer, AuthLint can inspect the provider's discovery
+metadata without a token:
 
 ```sh
-authlint oidc check \
+authlint oidc inspect \
   --issuer https://issuer.example.com \
-  --audience my-api \
-  --token "$JWT"
+  --json
 ```
 
-See [OIDC discovery](docs/oidc.md) for the network and trust-boundary details.
+To use the discovered provider for JWT validation, run `authlint oidc check`
+with an explicit audience and token. See [OIDC discovery](docs/oidc.md) for the
+network and trust-boundary details.
 
 ## OAuth configuration
 
@@ -209,13 +210,13 @@ For reusable JWT validation, call AuthLint from another workflow:
 ```yaml
 jobs:
   identity:
-    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.8.0
+    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.8.2
     secrets:
       jwt: ${{ secrets.TEST_JWT }}
 ```
 
 Policy files can also run as pre-commit hooks. Install AuthLint with `go install`
-and add `repo: https://github.com/authlint/authlint` at `rev: v0.8.1` in your
+and add `repo: https://github.com/authlint/authlint` at `rev: v0.8.2` in your
 `.pre-commit-config.yaml`.
 
 ## Project resources

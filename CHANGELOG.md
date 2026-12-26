@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.8.2] - 2026-12-26
+
+### Fixed
+
+- Updated the Action, reusable workflow, pre-commit examples, and Marketplace
+  documentation to use the current release tag.
+- Made bounded OIDC provider inspection the first documented OIDC workflow.
+
 ## [0.8.1] - 2026-12-26
 
 ### Improved
