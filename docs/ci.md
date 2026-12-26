@@ -72,6 +72,39 @@ repos:
 These hooks use the locally installed `authlint` binary and never send policy
 files to a hosted service.
 
+To run the same policy checks on every pull request, install the pinned AuthLint
+binary and invoke the public pre-commit action:
+
+```yaml
+name: AuthLint policies
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  policies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install AuthLint
+        run: |
+          go install ./cmd/authlint
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - uses: pre-commit/action@v3.0.1
+        with:
+          extra_args: --all-files
+```
+
+The repository's own [`authlint-policies.yml`](../.github/workflows/authlint-policies.yml)
+is a working example. The hooks intentionally lint explicit policy filenames;
+they do not inspect application source code.
+
 ## Using AuthLint in CI
 
 Install a pinned release in your pipeline, store the JWT in the CI secret

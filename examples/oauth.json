@@ -1,0 +1,12 @@
+{
+  "authorization_endpoint": "https://issuer.example.com/authorize",
+  "token_endpoint": "https://issuer.example.com/token",
+  "redirect_uris": ["https://app.example.com/oauth/callback"],
+  "response_types": ["code"],
+  "grant_types": ["authorization_code"],
+  "client_type": "public",
+  "pkce": {
+    "required": true,
+    "methods": ["S256"]
+  }
+}

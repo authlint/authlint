@@ -1,0 +1,33 @@
+name: AuthLint policies
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  policies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install AuthLint
+        shell: bash
+        run: |
+          go install ./cmd/authlint
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Run policy hooks
+        uses: pre-commit/action@v3.0.1
+        with:
+          extra_args: --all-files
