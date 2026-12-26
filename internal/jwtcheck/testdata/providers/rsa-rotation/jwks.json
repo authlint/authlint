@@ -1,0 +1,21 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "provider-key-2024",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "qrvM3e7_ABEiM0RVZneImaq7zN3u_wARIjNEVWZ3iJk",
+      "e": "AQAB",
+      "x5c": ["MIIB-example-certificate-chain-entry"]
+    },
+    {
+      "kty": "RSA",
+      "kid": "provider-key-2023",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "qrvM3e7_ABEiM0RVZneImaq7zN3u_wARIjNEVWZ3iJk",
+      "e": "AQAB"
+    }
+  ]
+}

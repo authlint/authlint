@@ -32,5 +32,10 @@ The deterministic suite currently covers:
 - selecting the correct key from a multi-key JWKS during rotation; and
 - malformed, expired, missing-claim, issuer, audience, and algorithm cases.
 
+Sanitized provider-shaped JWKS fixtures live under
+`internal/jwtcheck/testdata/providers/`. They cover RSA rotation metadata,
+optional certificate-chain fields, and an EC P-256 key without containing
+private keys, live tokens, or tenant data.
+
 A live provider result should become a deterministic regression test only after
 the behavior is reduced to a sanitized fixture or a reproducible key/JWT test.

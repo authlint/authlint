@@ -118,6 +118,28 @@ func TestValidateSelectsKeyByKID(t *testing.T) {
 	}
 }
 
+func TestLoadKeysParsesSanitizedProviderFixtures(t *testing.T) {
+	cases := []struct {
+		name string
+		path string
+		want int
+	}{
+		{name: "rsa rotation", path: "testdata/providers/rsa-rotation/jwks.json", want: 2},
+		{name: "ec p256", path: "testdata/providers/ec-p256/jwks.json", want: 1},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			keys, err := loadKeys(config.Config{JWKSFile: tc.path})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(keys) != tc.want {
+				t.Fatalf("got %d keys, want %d", len(keys), tc.want)
+			}
+		})
+	}
+}
+
 func TestValidateRejectsNone(t *testing.T) {
 	token := "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMjMifQ."
 	findings, err := Validate(token, config.Config{})
