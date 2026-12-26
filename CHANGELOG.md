@@ -4,6 +4,14 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [0.4.0] - 2026-12-26
+
+### Added
+
+- `authlint oauth check` for framework-agnostic OAuth client policies.
+- Redirect URI, endpoint, grant type, PKCE, and client-authentication rules.
+- OAuth configuration tests and actionable JSON/terminal/SARIF diagnostics.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

@@ -40,9 +40,14 @@ The roadmap is directional. Adoption, feedback, and security research may change
 
 Validate issuer metadata and discovery configuration, building on the v0.1 key and policy model.
 
-## v0.4 — OAuth configuration
+## v0.4 — OAuth configuration — released as v0.4.0
 
 Inspect OAuth-related configuration and endpoints without requiring framework-specific integrations.
+
+- Secure endpoint and redirect URI checks
+- Implicit and password grant detection
+- PKCE requirements for public clients
+- Confidential-client token endpoint authentication checks
 
 ## v0.5 — Authorization policy
 

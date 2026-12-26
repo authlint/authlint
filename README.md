@@ -123,7 +123,7 @@ Use AuthLint in a pull request with the first-party action:
 
 ```yaml
 - name: Validate identity token
-  uses: authlint/authlint@v0.2.0
+  uses: authlint/authlint@v0.3.0
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -150,6 +150,17 @@ authlint oidc check \
 ```
 
 See [OIDC discovery](docs/oidc.md) for the network and trust-boundary details.
+
+## OAuth configuration
+
+Lint a framework-agnostic OAuth client policy:
+
+```sh
+authlint oauth check --config ./oauth.json --json
+```
+
+The first OAuth rules cover redirect URI safety, implicit and password grants,
+PKCE, and confidential-client authentication. See [OAuth configuration](docs/oauth.md).
 
 ## Project resources
 

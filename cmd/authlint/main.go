@@ -13,6 +13,7 @@ import (
 	"github.com/authlint/authlint/internal/initconfig"
 	"github.com/authlint/authlint/internal/input"
 	"github.com/authlint/authlint/internal/jwtcheck"
+	"github.com/authlint/authlint/internal/oauthcheck"
 	"github.com/authlint/authlint/internal/oidcdiscovery"
 	"github.com/authlint/authlint/internal/output"
 )
@@ -33,6 +34,9 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	}
 	if len(args) > 0 && args[0] == "oidc" {
 		return runOIDC(args[1:], stdout, stderr)
+	}
+	if len(args) > 0 && args[0] == "oauth" {
+		return runOAuth(args[1:], stdout, stderr)
 	}
 	flags := flag.NewFlagSet("authlint", flag.ContinueOnError)
 	flags.SetOutput(stderr)
@@ -179,6 +183,49 @@ func splitCSV(value string) []string {
 		}
 	}
 	return result
+}
+
+func runOAuth(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 || args[0] != "check" {
+		fmt.Fprintln(stderr, "error: use `authlint oauth check`")
+		return exitcode.ConfigurationError
+	}
+	flags := flag.NewFlagSet("authlint oauth check", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	configFile := flags.String("config", "", "JSON OAuth configuration")
+	jsonOutput := flags.Bool("json", false, "emit JSON findings")
+	sarifOutput := flags.String("sarif", "", "write SARIF findings to this file")
+	if err := flags.Parse(args[1:]); err != nil {
+		if err == flag.ErrHelp {
+			return exitcode.Success
+		}
+		return exitcode.ConfigurationError
+	}
+	if *configFile == "" {
+		fmt.Fprintln(stderr, "error: --config is required")
+		return exitcode.ConfigurationError
+	}
+	cfg, err := oauthcheck.Load(*configFile)
+	if err != nil {
+		fmt.Fprintln(stderr, "error:", err)
+		return exitcode.ConfigurationError
+	}
+	findings := oauthcheck.Check(cfg)
+	if *jsonOutput {
+		if err := output.JSON(stdout, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write JSON output:", err)
+			return exitcode.ConfigurationError
+		}
+	} else {
+		output.Terminal(stdout, findings)
+	}
+	if *sarifOutput != "" {
+		if err := output.SARIFFile(*sarifOutput, findings); err != nil {
+			fmt.Fprintln(stderr, "error: write SARIF output:", err)
+			return exitcode.ConfigurationError
+		}
+	}
+	return resultCode(findings)
 }
 
 func resultCode(findings []finding.Finding) int {
