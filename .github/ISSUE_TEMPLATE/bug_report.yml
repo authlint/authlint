@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: AuthLint version
-      placeholder: v0.9.3
+      placeholder: v0.9.4
     validations:
       required: true
   - type: textarea

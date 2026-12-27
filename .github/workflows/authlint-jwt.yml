@@ -26,7 +26,7 @@ jobs:
 
       - name: Run AuthLint
         id: authlint
-        uses: authlint/authlint@v0.9.3
+        uses: authlint/authlint@v0.9.4
         continue-on-error: true
         with:
           token: ${{ secrets.jwt }}

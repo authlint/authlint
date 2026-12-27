@@ -41,7 +41,7 @@ func TestSARIFFileWritesActionableReportWithoutToken(t *testing.T) {
 		t.Fatalf("unexpected SARIF shape: %+v", report)
 	}
 	result := report.Runs[0].Results[0]
-	if result.RuleID != "JWT002" || result.Level != "error" || result.Props["why"] == "" || len(result.Locations) != 1 || result.Locations[0].PhysicalLocation.ArtifactLocation.URI != "authlint://identity" {
+	if result.RuleID != "JWT002" || result.Level != "error" || result.Props["why"] == "" || len(result.Locations) != 1 || result.Locations[0].PhysicalLocation.ArtifactLocation.URI != "authlint-identity" {
 		t.Fatalf("unexpected SARIF result: %+v", result)
 	}
 	if strings.Contains(string(data), "eyJ") {

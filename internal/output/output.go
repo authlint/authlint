@@ -112,7 +112,7 @@ func buildSARIF(findings []finding.Finding) sarifReport {
 			RuleID:    item.RuleID,
 			Level:     level,
 			Message:   sarifMessage{Text: item.Message},
-			Locations: []sarifLocation{{PhysicalLocation: sarifPhysicalLocation{ArtifactLocation: sarifArtifactLocation{URI: "authlint://identity"}}}},
+			Locations: []sarifLocation{{PhysicalLocation: sarifPhysicalLocation{ArtifactLocation: sarifArtifactLocation{URI: "authlint-identity"}}}},
 			Props: map[string]string{
 				"why":         item.Why,
 				"remediation": item.Remediation,
