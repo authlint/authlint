@@ -11,6 +11,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Resolve the versioned executable name inside release archives so the
   GitHub Action can run the downloaded binary on Linux and macOS.
 
+## [0.9.3] - 2026-12-26
+
+### Fixed
+
+- Add a valid generic SARIF artifact location so GitHub Code Scanning can
+  process non-source identity findings.
+
 ## [0.9.1] - 2026-12-26
 
 ### Fixed

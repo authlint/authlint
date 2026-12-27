@@ -17,7 +17,7 @@ jobs:
       # This fixture is intentionally invalid so the workflow demonstrates a finding.
       - name: Run AuthLint
         id: authlint
-        uses: authlint/authlint@v0.9.2
+        uses: authlint/authlint@v0.9.3
         continue-on-error: true
         with:
           token-file: examples/invalid-none.jwt

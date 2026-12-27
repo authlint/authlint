@@ -17,6 +17,8 @@ authlint --token "$JWT" \
 ```
 
 SARIF contains the rule ID, severity, message, rationale, and remediation. It
-never contains the JWT or verification key material. AuthLint keeps its normal
+never contains the JWT or verification key material. Identity findings use a
+generic `authlint://identity` artifact location because they describe token or
+policy decisions rather than source-code spans. AuthLint keeps its normal
 exit-code behavior when producing SARIF: `0` for no findings, `1` for warnings,
 `2` for failures, and `3` for configuration or runtime errors.

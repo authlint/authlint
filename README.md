@@ -17,7 +17,7 @@ The first release focuses deliberately on one job: validating JWTs from the comm
 
 ## Status
 
-AuthLint v0.9.2 is the current public validator release.
+AuthLint v0.9.3 is the current public validator release.
 
 ## Run AuthLint continuously
 
@@ -65,7 +65,7 @@ The current public release also supports OIDC provider inspection, OAuth client 
 
 ## Try the CLI
 
-Download a prebuilt binary from the [v0.9.2 release](https://github.com/authlint/authlint/releases/tag/v0.9.2), or build AuthLint from the repository:
+Download a prebuilt binary from the [v0.9.3 release](https://github.com/authlint/authlint/releases/tag/v0.9.3), or build AuthLint from the repository:
 
 ```sh
 go build -o bin/authlint ./cmd/authlint
@@ -74,7 +74,7 @@ go build -o bin/authlint ./cmd/authlint
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.9.2
+go install github.com/authlint/authlint/cmd/authlint@v0.9.3
 ```
 
 The fastest path is:
@@ -150,7 +150,7 @@ Use AuthLint in a pull request with the first-party action:
 
 ```yaml
 - name: Validate identity token
-  uses: authlint/authlint@v0.9.2
+  uses: authlint/authlint@v0.9.3
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -234,13 +234,13 @@ For reusable JWT validation, call AuthLint from another workflow:
 ```yaml
 jobs:
   identity:
-    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.9.2
+    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.9.3
     secrets:
       jwt: ${{ secrets.TEST_JWT }}
 ```
 
 Policy files can also run as pre-commit hooks. Install AuthLint with `go install`
-and add `repo: https://github.com/authlint/authlint` at `rev: v0.9.2` in your
+and add `repo: https://github.com/authlint/authlint` at `rev: v0.9.3` in your
 `.pre-commit-config.yaml`.
 
 ## Project resources

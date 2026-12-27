@@ -67,10 +67,23 @@ type sarifRule struct {
 }
 
 type sarifResult struct {
-	RuleID  string            `json:"ruleId"`
-	Level   string            `json:"level"`
-	Message sarifMessage      `json:"message"`
-	Props   map[string]string `json:"properties"`
+	RuleID    string            `json:"ruleId"`
+	Level     string            `json:"level"`
+	Message   sarifMessage      `json:"message"`
+	Locations []sarifLocation   `json:"locations"`
+	Props     map[string]string `json:"properties"`
+}
+
+type sarifLocation struct {
+	PhysicalLocation sarifPhysicalLocation `json:"physicalLocation"`
+}
+
+type sarifPhysicalLocation struct {
+	ArtifactLocation sarifArtifactLocation `json:"artifactLocation"`
+}
+
+type sarifArtifactLocation struct {
+	URI string `json:"uri"`
 }
 
 type sarifMessage struct {
@@ -96,9 +109,10 @@ func buildSARIF(findings []finding.Finding) sarifReport {
 			level = "error"
 		}
 		results = append(results, sarifResult{
-			RuleID:  item.RuleID,
-			Level:   level,
-			Message: sarifMessage{Text: item.Message},
+			RuleID:    item.RuleID,
+			Level:     level,
+			Message:   sarifMessage{Text: item.Message},
+			Locations: []sarifLocation{{PhysicalLocation: sarifPhysicalLocation{ArtifactLocation: sarifArtifactLocation{URI: "authlint://identity"}}}},
 			Props: map[string]string{
 				"why":         item.Why,
 				"remediation": item.Remediation,
