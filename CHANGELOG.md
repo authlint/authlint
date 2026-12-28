@@ -4,6 +4,23 @@ All notable changes to AuthLint will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow semantic versioning once the project reaches a stable compatibility boundary.
 
+## [Unreleased]
+
+### Added
+
+- Regression coverage for interactive and non-interactive `authlint init`
+  policy generation, defaults, and overwrite protection.
+- A privacy-safe adoption feedback issue form for real-repository usage reports.
+
+### Improved
+
+- Release archives now receive integrity, count, extraction, and native smoke
+  checks before the GitHub release is published.
+- CI documentation clarifies AuthLint's local execution model and GitHub plan
+  boundaries.
+- The roadmap prioritizes core adoption and stability evidence before new
+  identity ecosystems.
+
 ## [0.9.4] - 2026-12-27
 
 ### Fixed
