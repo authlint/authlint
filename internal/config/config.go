@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 )
 
@@ -66,6 +67,11 @@ func (c Config) Validate() error {
 	if c.JWKSFile != "" && c.JWKSURL != "" {
 		return errors.New("configure only one of jwks_file or jwks_url")
 	}
+	if c.JWKSURL != "" {
+		if err := validateJWKSURL(c.JWKSURL); err != nil {
+			return err
+		}
+	}
 	if c.Required.Issuer && c.Issuer == "" {
 		return errors.New("required issuer validation needs issuer")
 	}
@@ -73,4 +79,19 @@ func (c Config) Validate() error {
 		return errors.New("required audience validation needs at least one audience")
 	}
 	return nil
+}
+
+func validateJWKSURL(value string) error {
+	parsed, err := url.Parse(value)
+	if err != nil || parsed.Scheme == "" || parsed.Host == "" || parsed.RawQuery != "" || parsed.Fragment != "" {
+		return errors.New("jwks_url must be an absolute URL without query or fragment")
+	}
+	if parsed.Scheme != "https" && !isLoopback(parsed.Hostname()) {
+		return errors.New("jwks_url must use HTTPS unless it targets localhost or loopback")
+	}
+	return nil
+}
+
+func isLoopback(host string) bool {
+	return host == "localhost" || host == "127.0.0.1" || host == "::1"
 }

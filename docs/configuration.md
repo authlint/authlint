@@ -33,6 +33,6 @@ source of truth for security findings and exit codes.
 }
 ```
 
-Use exactly one of `jwks_file` or `jwks_url`. Remote JWKS access is explicit because it introduces network behavior into local and CI validation. The default algorithm policy permits commonly deployed asymmetric algorithms and excludes `none` and symmetric algorithms until an explicit policy model for shared secrets exists.
+Use exactly one of `jwks_file` or `jwks_url`. Remote JWKS access is explicit because it introduces network behavior into local and CI validation. Configured remote JWKS URLs must use HTTPS; HTTP is accepted only for localhost or loopback development endpoints. The default algorithm policy permits commonly deployed asymmetric algorithms and excludes `none` and symmetric algorithms until an explicit policy model for shared secrets exists.
 
 Required issuer and audience validation must include the expected `issuer` and at least one `audiences` value. A missing `exp`, `iss`, or `aud` claim is reported when validation succeeds without that claim; configuring `exp` as required turns its absence into a failure.
