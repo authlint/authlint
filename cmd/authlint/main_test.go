@@ -51,6 +51,11 @@ func TestRunRootHelpListsCommands(t *testing.T) {
 			t.Fatalf("help output missing %q: %s", command, stderr.String())
 		}
 	}
+	for _, link := range []string{"https://authlint.dev/docs", "https://authlint.dev/rules"} {
+		if !strings.Contains(stderr.String(), link) {
+			t.Fatalf("help output missing documentation link %q: %s", link, stderr.String())
+		}
+	}
 }
 
 func TestRunBundleCheckAnnotatesJSONFindings(t *testing.T) {

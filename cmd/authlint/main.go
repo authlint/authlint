@@ -67,6 +67,10 @@ func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 		fmt.Fprintln(flags.Output(), "  authlint init")
 		fmt.Fprintln(flags.Output(), "  authlint --token-file token.jwt --config authlint.json")
 		fmt.Fprintln(flags.Output(), "")
+		fmt.Fprintln(flags.Output(), "Documentation:")
+		fmt.Fprintln(flags.Output(), "  https://authlint.dev/docs")
+		fmt.Fprintln(flags.Output(), "  https://authlint.dev/rules")
+		fmt.Fprintln(flags.Output(), "")
 		fmt.Fprintln(flags.Output(), "Flags:")
 		flags.PrintDefaults()
 	}
