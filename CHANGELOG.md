@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Configured remote JWKS URLs now require HTTPS, while loopback HTTP endpoints
   remain available for local development.
+- Remote JWKS fetching now rejects HTTP redirects instead of following them to a
+  different trust boundary.
 - Release archives now receive integrity, count, extraction, and native smoke
   checks before the GitHub release is published.
 - CI documentation clarifies AuthLint's local execution model and GitHub plan

@@ -136,7 +136,12 @@ func loadKeys(cfg config.Config) (map[string]any, error) {
 	if cfg.JWKSFile != "" {
 		data, err = os.ReadFile(cfg.JWKSFile)
 	} else {
-		client := &http.Client{Timeout: 10 * time.Second}
+		client := &http.Client{
+			Timeout: 10 * time.Second,
+			CheckRedirect: func(_ *http.Request, _ []*http.Request) error {
+				return http.ErrUseLastResponse
+			},
+		}
 		var response *http.Response
 		response, err = client.Get(cfg.JWKSURL)
 		if err == nil {
