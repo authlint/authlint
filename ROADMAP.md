@@ -111,12 +111,19 @@ vendor list.
 The policy-bundle, sanitized-fixture, array-audience, and provider-specific
 diagnostic slices were reviewed together and released as v0.9.0.
 
-## v0.10 — AI agents and MCP — planned
+## v0.10 — Adoption and stability candidate — planned
 
-Address identity validation for agent and MCP ecosystems only after the core
-finding model, network boundaries, and CI workflows have real external usage.
-Start with explicit configuration checks and conservative trust boundaries; do
-not begin with runtime agent interception or a hosted control plane.
+Before adding another identity ecosystem, make the current core easy to trust
+and standardize on:
+
+- external usage and provider-compatibility feedback;
+- reproducible release artifacts and installation paths;
+- contract evidence for rules, configuration, JSON/SARIF, and exit codes;
+- migration, security, contribution, and troubleshooting documentation; and
+- focused false-positive and first-run improvements.
+
+AI agents, MCP, SAML, and passkeys remain post-v1.0 directions until their
+trust boundaries and compatibility contracts are mature enough to review.
 
 ## v1.0 — Stable identity linting platform — release gate, not a feature checklist
 
@@ -138,5 +145,6 @@ The release requires:
 Publish a release candidate and complete the evidence review before tagging
 v1.0. AI agents, MCP, SAML, passkeys, and additional integrations may remain
 separate post-v1.0 milestones when they are not yet ready for stable support.
-See [stability and compatibility](docs/stability.md) and
-[ADR 0014](decisions/0014-v1-stability-contract.md).
+See [stability and compatibility](docs/stability.md),
+[ADR 0014](decisions/0014-v1-stability-contract.md), and
+[ADR 0017](decisions/0017-stabilize-core-before-new-ecosystems.md).
