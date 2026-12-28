@@ -66,6 +66,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 
 	policy := config.Config{
+		Schema:       config.SchemaURL,
 		Issuer:       values.issuer,
 		Audiences:    values.audiences,
 		JWKSFile:     values.jwksFile,

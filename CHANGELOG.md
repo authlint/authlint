@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   JSON Schema URLs for editor completion and typo detection.
 - First-run build examples now create the `bin/` directory and use the same
   binary path in documentation and contribution instructions.
+- `authlint init` now emits the JWT policy `$schema` URL for editor completion.
 
 ## [0.9.5] - 2026-12-28
 

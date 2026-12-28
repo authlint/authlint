@@ -9,11 +9,15 @@ import (
 	"os"
 )
 
+// SchemaURL is the canonical JSON Schema for JWT policy files.
+const SchemaURL = "https://raw.githubusercontent.com/authlint/authlint/main/schemas/authlint.schema.json"
+
 // Config describes the policy used to validate a JWT.
 // JSON is used in v0.1 to keep the configuration format dependency-free and
 // deterministic. A future format can map into this model without changing
 // validation semantics.
 type Config struct {
+	Schema       string         `json:"$schema,omitempty"`
 	Issuer       string         `json:"issuer"`
 	Audiences    []string       `json:"audiences"`
 	JWKSFile     string         `json:"jwks_file"`

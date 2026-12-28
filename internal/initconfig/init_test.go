@@ -34,6 +34,9 @@ func TestRunNonInteractiveWritesExpectedPolicy(t *testing.T) {
 	if got.Issuer != "https://issuer.example.com/" {
 		t.Fatalf("issuer = %q", got.Issuer)
 	}
+	if got.Schema != config.SchemaURL {
+		t.Fatalf("schema = %q, want %q", got.Schema, config.SchemaURL)
+	}
 	if len(got.Audiences) != 2 || got.Audiences[0] != "api" || got.Audiences[1] != "web" {
 		t.Fatalf("audiences = %#v", got.Audiences)
 	}
