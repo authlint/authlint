@@ -44,6 +44,9 @@ func TestSARIFFileWritesActionableReportWithoutToken(t *testing.T) {
 	if result.RuleID != "JWT002" || result.Level != "error" || result.Props["why"] == "" || len(result.Locations) != 1 || result.Locations[0].PhysicalLocation.ArtifactLocation.URI != "authlint-identity" {
 		t.Fatalf("unexpected SARIF result: %+v", result)
 	}
+	if len(report.Runs[0].Tool.Driver.Rules) != 1 || report.Runs[0].Tool.Driver.Rules[0].HelpURI != "https://authlint.dev/rules" {
+		t.Fatalf("SARIF rule is missing the catalog help URI: %+v", report.Runs[0].Tool.Driver.Rules)
+	}
 	if strings.Contains(string(data), "eyJ") {
 		t.Fatal("SARIF must not contain token material")
 	}

@@ -16,7 +16,8 @@ authlint --token "$JWT" \
   --sarif ./authlint-results.sarif
 ```
 
-SARIF contains the rule ID, severity, message, rationale, and remediation. It
+SARIF contains the rule ID, severity, message, rationale, remediation, and a
+link to the public rule catalog. It
 never contains the JWT or verification key material. Identity findings use a
 generic `authlint-identity` artifact location because they describe token or
 policy decisions rather than source-code spans. AuthLint keeps its normal

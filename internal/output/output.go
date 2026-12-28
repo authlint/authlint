@@ -64,6 +64,7 @@ type sarifRule struct {
 	ShortDescription sarifMessage `json:"shortDescription"`
 	FullDescription  sarifMessage `json:"fullDescription"`
 	Help             sarifMessage `json:"help"`
+	HelpURI          string       `json:"helpUri"`
 }
 
 type sarifResult struct {
@@ -101,6 +102,7 @@ func buildSARIF(findings []finding.Finding) sarifReport {
 				ShortDescription: sarifMessage{Text: item.Title},
 				FullDescription:  sarifMessage{Text: item.Message},
 				Help:             sarifMessage{Text: item.Remediation},
+				HelpURI:          "https://authlint.dev/rules",
 			})
 			seen[item.RuleID] = struct{}{}
 		}
