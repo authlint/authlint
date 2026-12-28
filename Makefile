@@ -2,11 +2,11 @@
 
 BINARY := bin/authlint
 
-.PHONY: check fmt test vet race build demo
+.PHONY: check fmt-check test vet race build demo
 
-check: fmt test vet build
+check: fmt-check test vet build
 
-fmt:
+fmt-check:
 	@test -z "$(shell gofmt -l .)"
 
 test:
