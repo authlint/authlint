@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing or new release tag to build and publish (for example, v0.9.5)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -11,9 +17,13 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -29,7 +39,7 @@ jobs:
 
       - name: Build release archives
         env:
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ env.RELEASE_TAG }}
         shell: bash
         run: |
           set -euo pipefail
@@ -63,7 +73,18 @@ jobs:
           tar -xzf "dist/authlint_${VERSION}_linux_amd64.tar.gz" -C "$smoke_dir"
           test "$("$smoke_dir/authlint_${VERSION}_linux_amd64" --version)" = "$VERSION"
 
-      - name: Publish GitHub release
+      - name: Ensure GitHub release exists
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/* --title "AuthLint ${{ github.ref_name }}" --generate-notes
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --title "AuthLint $RELEASE_TAG" --generate-notes
+          fi
+
+      - name: Upload and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "$RELEASE_TAG" dist/*.tar.gz dist/*.zip dist/checksums.txt --clobber
+          test "$(gh release view "$RELEASE_TAG" --json assets --jq '.assets | length')" -eq 7
