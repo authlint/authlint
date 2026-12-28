@@ -47,6 +47,7 @@ authlint --help
 Build AuthLint from source:
 
 ```sh
+mkdir -p bin
 go build -o bin/authlint ./cmd/authlint
 ```
 

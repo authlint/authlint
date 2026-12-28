@@ -37,7 +37,8 @@ git clone https://github.com/authlint/authlint.git
 cd authlint
 go test ./...
 go vet ./...
-go build ./cmd/authlint
+mkdir -p bin
+go build -o bin/authlint ./cmd/authlint
 ```
 
 For a local policy check, use the credential-free fixture so development never

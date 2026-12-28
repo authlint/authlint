@@ -109,6 +109,7 @@ The current public release also supports OIDC provider inspection, OAuth client 
 Download a prebuilt binary from the [v0.9.5 release](https://github.com/authlint/authlint/releases/tag/v0.9.5), or build AuthLint from the repository:
 
 ```sh
+mkdir -p bin
 go build -o bin/authlint ./cmd/authlint
 ```
 
