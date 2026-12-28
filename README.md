@@ -297,6 +297,7 @@ and add `repo: https://github.com/authlint/authlint` at `rev: v0.9.5` in your
 - [How to validate a JWT in Go](https://authlint.dev/blog/how-to-validate-jwt-in-go) — trusted keys, algorithms, claims, and CI regression checks
 - [JWT validation in CI](https://authlint.dev/blog/jwt-validation-in-ci) — a practical pre-production checklist
 - [What is a JWKS?](https://authlint.dev/blog/what-is-jwks) — key rotation and trust boundaries
+- [JWT security checklist](https://authlint.dev/blog/jwt-security-checklist) — ten checks to complete before production
 - [Vision](VISION.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
