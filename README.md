@@ -36,6 +36,8 @@ authlint --token-file ./examples/invalid-none.jwt \
 
 The fixture intentionally uses `alg=none`, so AuthLint reports `JWT005` and exits with status `2`. That is the same contract used in CI: findings are visible to people and machine-readable to pipelines.
 
+Prefer to see it run before installing anything? Use the [credential-free demo workflow](https://github.com/authlint/authlint/actions/workflows/authlint-demo.yml), choose **Run workflow**, and inspect the SARIF artifact. It uses only repository fixtures and does not require a secret.
+
 Add it to a workflow when the local check makes sense:
 
 ```yaml
