@@ -14,7 +14,11 @@
       "uniqueItems": true
     },
     "jwks_file": { "type": "string", "minLength": 1 },
-    "jwks_url": { "type": "string", "format": "uri" },
+    "jwks_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Trusted JWKS URL. Use HTTPS; HTTP is allowed only for localhost or loopback development endpoints. AuthLint rejects query strings, fragments, and redirects."
+    },
     "allowed_algorithms": {
       "type": "array",
       "items": {
