@@ -2,6 +2,9 @@
 
 AuthLint welcomes focused contributions that improve security, correctness, usability, documentation, or maintainability.
 
+Read [`GOVERNANCE.md`](GOVERNANCE.md) for the current maintainer model and
+decision process.
+
 ## Before opening a change
 
 1. Read the project documentation and relevant ADRs.

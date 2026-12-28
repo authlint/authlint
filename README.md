@@ -105,6 +105,7 @@ The current public release also supports OIDC provider inspection, OAuth client 
 - [`research/`](research/) — investigation notes and security references
 - [`.ai/`](.ai/) — context for maintainers and coding agents
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to propose and make changes
+- [`GOVERNANCE.md`](GOVERNANCE.md) — how decisions, maintainership, and releases work
 
 ## Try the CLI
 
