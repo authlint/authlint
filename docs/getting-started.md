@@ -13,6 +13,24 @@ Download the archive for your operating system from the [latest GitHub
 release](https://github.com/authlint/authlint/releases), verify it with
 `checksums.txt`, and place the `authlint` binary on your `PATH`.
 
+Keep the downloaded archive and `checksums.txt` in the same directory. Verify
+the checksum before extracting the binary:
+
+```sh
+# Linux
+sha256sum --check checksums.txt
+
+# macOS
+shasum -a 256 --check checksums.txt
+```
+
+On Windows, compare the archive's SHA-256 value with the matching line in
+`checksums.txt`:
+
+```powershell
+Get-FileHash .\authlint_v0.9.4_windows_amd64.zip -Algorithm SHA256
+```
+
 Go users can install the pinned CLI directly:
 
 ```sh
