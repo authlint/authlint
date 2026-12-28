@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/authlint.schema.json",
   "issuer": "https://issuer.example",
   "audiences": ["my-service"],
   "jwks_file": "./jwks.json",

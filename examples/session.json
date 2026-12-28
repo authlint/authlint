@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/session.schema.json",
   "cookie": {
     "secure": true,
     "http_only": true,

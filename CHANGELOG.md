@@ -6,7 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-No unreleased changes.
+- Canonical JWT, OAuth, authorization, and session examples now include their
+  JSON Schema URLs for editor completion and typo detection.
 
 ## [0.9.5] - 2026-12-28
 

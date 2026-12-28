@@ -119,6 +119,7 @@ Save the JWT as `token.jwt` and the public key set as `jwks.json`. Then create
 
 ```json
 {
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/authlint.schema.json",
   "issuer": "https://issuer.example.com/",
   "audiences": ["my-api"],
   "jwks_file": "./jwks.json",

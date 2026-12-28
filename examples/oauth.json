@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/oauth.schema.json",
   "authorization_endpoint": "https://issuer.example.com/authorize",
   "token_endpoint": "https://issuer.example.com/token",
   "redirect_uris": ["https://app.example.com/oauth/callback"],

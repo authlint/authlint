@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/authlint/authlint/main/schemas/authz.schema.json",
   "model": "rbac",
   "default_role": "viewer",
   "roles": [
