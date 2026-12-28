@@ -18,6 +18,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   remain available for local development.
 - Remote JWKS fetching now rejects HTTP redirects instead of following them to a
   different trust boundary.
+- The AuthLint JSON Schema now describes the secure JWKS URL policy for editor
+  users.
+- SARIF rule definitions now deep-link to the matching public rule-catalog row.
 - Release archives now receive integrity, count, extraction, and native smoke
   checks before the GitHub release is published.
 - CI documentation clarifies AuthLint's local execution model and GitHub plan
