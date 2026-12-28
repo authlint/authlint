@@ -31,7 +31,7 @@ AuthLint provides a first-party GitHub Action for Linux and macOS runners:
 
 ```yaml
 - name: Run AuthLint
-  uses: authlint/authlint@v0.9.4
+  uses: authlint/authlint@v0.9.5
   with:
     token: ${{ secrets.TEST_JWT }}
     config: ./authlint.json
@@ -61,7 +61,7 @@ Repositories can call AuthLint without copying the download and SARIF steps:
 ```yaml
 jobs:
   identity:
-    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.9.4
+    uses: authlint/authlint/.github/workflows/authlint-jwt.yml@v0.9.5
     secrets:
       jwt: ${{ secrets.TEST_JWT }}
 ```
@@ -76,7 +76,7 @@ AuthLint includes hooks for policy files:
 ```yaml
 repos:
   - repo: https://github.com/authlint/authlint
-    rev: v0.9.4
+    rev: v0.9.5
     hooks:
       - id: authlint-oauth
       - id: authlint-authz

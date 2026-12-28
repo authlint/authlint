@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+No unreleased changes.
+
+## [0.9.5] - 2026-12-28
+
 ### Added
 
 - Regression coverage for interactive and non-interactive `authlint init`

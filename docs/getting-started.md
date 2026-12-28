@@ -28,13 +28,13 @@ On Windows, compare the archive's SHA-256 value with the matching line in
 `checksums.txt`:
 
 ```powershell
-Get-FileHash .\authlint_v0.9.4_windows_amd64.zip -Algorithm SHA256
+Get-FileHash .\authlint_v0.9.5_windows_amd64.zip -Algorithm SHA256
 ```
 
 Go users can install the pinned CLI directly:
 
 ```sh
-go install github.com/authlint/authlint/cmd/authlint@v0.9.4
+go install github.com/authlint/authlint/cmd/authlint@v0.9.5
 authlint --version
 ```
 
