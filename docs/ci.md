@@ -55,6 +55,10 @@ findings:
     sarif_file: authlint-results.sarif
 ```
 
+The action also writes a compact `AuthLint` section to the GitHub Actions job
+summary with the exit code, SARIF path, and a human-readable result. It does
+not include token contents, policy contents, or finding payloads.
+
 The complete credential-free demonstration is in
 `.github/workflows/authlint-demo.yml`; run it manually from the Actions tab.
 

@@ -120,6 +120,22 @@ runs:
         set -e
         echo "sarif-file=$sarif_path" >> "$GITHUB_OUTPUT"
         echo "exit-code=$status" >> "$GITHUB_OUTPUT"
+        summary_path="${GITHUB_STEP_SUMMARY:-}"
+        if [ -n "$summary_path" ]; then
+          {
+            echo "## AuthLint"
+            echo
+            echo "- Exit code: \`$status\`"
+            echo "- SARIF report: \`$sarif_path\`"
+            if [ "$status" -eq 0 ]; then
+              echo "- Result: no findings"
+            elif [ "$status" -eq 3 ]; then
+              echo "- Result: configuration or runtime error"
+            else
+              echo "- Result: findings detected"
+            fi
+          } >> "$summary_path"
+        fi
         if [ "$status" -ne 0 ] && [ "$AUTHLINT_FAIL_ON_FINDINGS" = "true" ]; then
           exit "$status"
         fi
