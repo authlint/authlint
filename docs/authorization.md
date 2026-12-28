@@ -1,6 +1,6 @@
 # Authorization Policy
 
-AuthLint v0.5 starts authorization linting with a small, framework-agnostic
+AuthLint provides authorization linting with a small, framework-agnostic
 RBAC policy format.
 
 Example `authz.json`:
@@ -46,6 +46,6 @@ Initial rules include:
 - `AUTHZ010` — wildcard permission; and
 - `AUTHZ011` — role with no permissions.
 
-The first release checks policy structure and high-signal review risks. It does
-not claim to prove that an application's runtime authorization behavior matches
+The current policy surface checks structure and high-signal review risks. It
+does not claim to prove that an application's runtime authorization behavior matches
 the policy, and it does not yet implement ABAC expressions.

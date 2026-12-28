@@ -42,7 +42,9 @@ Use sanitized test tokens or CI-managed secrets. Never commit production tokens 
 
 Identity security failures often hide in ordinary configuration: an unchecked issuer, a missing audience, an overly long token lifetime, or an accepted signing algorithm that should never be trusted. AuthLint turns those mistakes into early, actionable developer feedback.
 
-The first release focuses deliberately on one job: validating JWTs from the command line.
+AuthLint started with one deliberately small job—validating JWTs from the
+command line—and has expanded that same evidence-first model to adjacent
+identity policy surfaces without adding framework-specific integrations.
 
 ## Status
 

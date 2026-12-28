@@ -10,9 +10,12 @@ AuthLint validates a JWT against policy supplied by the user. It does not authen
 - AuthLint does not follow JWT `jku`, `x5u`, or other token-controlled key URLs.
 - AuthLint allows only an explicit asymmetric algorithm set by default. Symmetric algorithms require a future, explicit shared-secret policy.
 
-## Out of scope for v0.1
+## Current boundaries
 
-Algorithm confusion research, JKU abuse, key injection, OIDC discovery, OAuth endpoint inspection, source-code analysis, and runtime inspection are not covered by this release.
+Algorithm confusion research, JKU abuse, key injection, source-code analysis,
+and unrestricted runtime inspection are not covered by this release. OIDC
+discovery and OAuth endpoint inspection are bounded, explicit policy surfaces;
+they do not turn AuthLint into a general endpoint scanner.
 
 ## Operational guidance
 

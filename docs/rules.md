@@ -1,6 +1,8 @@
 # Rule Catalog
 
-Rule IDs are part of AuthLint's diagnostic contract and must remain stable once v0.1 is released.
+Rule IDs are part of AuthLint's diagnostic contract and remain stable once they
+are released. Changes to an existing rule require compatibility review and a
+documented migration note when behavior changes.
 
 | ID | Finding | Default result |
 | --- | --- | --- |
@@ -17,7 +19,9 @@ Rule IDs are part of AuthLint's diagnostic contract and must remain stable once 
 | JWT011 | Excessive clock skew | Warning |
 | JWT012 | Signing key was not found for the token's `kid` | Failure |
 
-Every finding must explain what is wrong, why it matters, and how to remediate it. Advanced attacks such as algorithm confusion, JKU abuse, and key injection are not claimed to be covered by v0.1.
+Every finding must explain what is wrong, why it matters, and how to remediate
+it. Advanced attacks such as algorithm confusion, JKU abuse, and key injection
+are not claimed to be covered by the current release.
 
 AuthLint warns when configured clock skew exceeds 300 seconds. This threshold is intentionally conservative: clock synchronization should be fixed rather than compensating with a large validation window.
 
