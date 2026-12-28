@@ -52,6 +52,17 @@ jobs:
           done
           (cd dist && sha256sum * > checksums.txt)
 
+          test "$(find dist -maxdepth 1 -name 'authlint_*.tar.gz' | wc -l | tr -d ' ')" -eq 4
+          test "$(find dist -maxdepth 1 -name 'authlint_*.zip' | wc -l | tr -d ' ')" -eq 2
+          test -s dist/checksums.txt
+          for archive in dist/*.tar.gz; do tar -tzf "$archive" >/dev/null; done
+          for archive in dist/*.zip; do unzip -t "$archive" >/dev/null; done
+
+          smoke_dir="$(mktemp -d)"
+          trap 'rm -rf "$smoke_dir"' EXIT
+          tar -xzf "dist/authlint_${VERSION}_linux_amd64.tar.gz" -C "$smoke_dir"
+          test "$("$smoke_dir/authlint_${VERSION}_linux_amd64" --version)" = "$VERSION"
+
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
