@@ -35,7 +35,8 @@ stability defect when the underlying identity policy can be expressed directly.
 Before v1.0, maintainers will review:
 
 1. the rule catalog and security model;
-2. configuration and output compatibility tests;
+2. configuration and output compatibility tests, including race-detector runs
+   for concurrent and network-bound code;
 3. cross-platform release artifacts and checksums;
 4. external compatibility reports and real repository usage; and
 5. migration notes for any behavior that changed during v0.x.
