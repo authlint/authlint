@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   binary path in documentation and contribution instructions.
 - `authlint init` now emits the JWT policy `$schema` URL for editor completion.
 - The repository's pre-commit example now uses the current v0.9.5 release.
+- Added an ADR documenting the project's free-tier-first operating policy.
 
 ## [0.9.5] - 2026-12-28
 

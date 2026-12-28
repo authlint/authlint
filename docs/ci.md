@@ -18,6 +18,10 @@ API key, or paid identity service. The first-party action downloads a pinned
 release binary onto the runner that already belongs to your GitHub workflow;
 AuthLint does not receive your token or policy.
 
+The project follows a free-tier-first operating policy. New workflows and
+integrations should document their permissions, data flow, and cost boundary;
+see [ADR 0018](../decisions/0018-free-tier-first-operations.md).
+
 GitHub Actions usage remains governed by the repository's existing GitHub plan.
 To keep usage predictable, run checks on the pull-request and default-branch
 events that matter, use local pre-commit hooks for fast feedback, and avoid
