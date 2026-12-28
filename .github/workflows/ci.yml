@@ -21,15 +21,5 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Check formatting
-        shell: bash
-        run: test -z "$(gofmt -l .)"
-
-      - name: Run tests
-        run: go test ./...
-
-      - name: Run vet
-        run: go vet ./...
-
-      - name: Build CLI
-        run: go build ./cmd/authlint
+      - name: Run canonical checks
+        run: make check
