@@ -1,5 +1,5 @@
 name: AuthLint
-description: Validate a JWT with AuthLint and optionally produce a SARIF report
+description: Find JWT authentication and identity security issues in CI, with optional SARIF output
 author: authlint
 
 branding:
