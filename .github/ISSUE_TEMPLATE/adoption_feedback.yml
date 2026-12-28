@@ -1,0 +1,53 @@
+name: Adoption feedback
+description: Share what happened when you tried AuthLint in a real repository.
+title: "adoption: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thank you for trying AuthLint. Please share only sanitized details.
+        Never include JWTs, private keys, client secrets, tenant identifiers, or
+        other production data.
+  - type: input
+    id: version
+    attributes:
+      label: AuthLint version
+      placeholder: v0.9.4
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, CI provider, and installation path.
+      placeholder: macOS arm64, GitHub Actions, go install
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow tested
+      description: Describe the policy surface and how AuthLint ran, without secrets.
+      placeholder: JWT validation with a local JWKS fixture on pull requests.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What worked?
+      description: Mention useful findings, output formats, CI behavior, or documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: What should improve?
+      description: Include setup friction, confusing diagnostics, missing integrations, or compatibility gaps.
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized-reproduction
+    attributes:
+      label: Sanitized reproduction or example
+      description: Optional. Use fake issuers, test keys, and non-production values only.
+      render: shell
