@@ -9,6 +9,35 @@
 
 AuthLint is a fast, framework-agnostic developer tool for finding authentication, authorization, and identity problems before they reach production.
 
+AuthLint is a local-first CLI: it reads an identity artifact and an explicit policy, prints an actionable finding, and returns a stable exit code for automation. No account, hosted service, or framework integration is required.
+
+## One-minute quickstart
+
+Run the built-in, credential-free fixture to see the complete feedback loop:
+
+```sh
+go install github.com/authlint/authlint/cmd/authlint@v0.9.4
+git clone https://github.com/authlint/authlint.git
+cd authlint
+
+authlint --token-file ./examples/invalid-none.jwt \
+  --config ./examples/demo-policy.json
+```
+
+The fixture intentionally uses `alg=none`, so AuthLint reports `JWT005` and exits with status `2`. That is the same contract used in CI: findings are visible to people and machine-readable to pipelines.
+
+Add it to a workflow when the local check makes sense:
+
+```yaml
+- uses: authlint/authlint@v0.9.4
+  with:
+    token-file: test-fixtures/token.jwt
+    config: authlint.json
+    sarif-file: authlint-results.sarif
+```
+
+Use sanitized test tokens or CI-managed secrets. Never commit production tokens or private keys.
+
 ## Why AuthLint?
 
 Identity security failures often hide in ordinary configuration: an unchecked issuer, a missing audience, an overly long token lifetime, or an accepted signing algorithm that should never be trusted. AuthLint turns those mistakes into early, actionable developer feedback.
