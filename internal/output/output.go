@@ -102,7 +102,7 @@ func buildSARIF(findings []finding.Finding) sarifReport {
 				ShortDescription: sarifMessage{Text: item.Title},
 				FullDescription:  sarifMessage{Text: item.Message},
 				Help:             sarifMessage{Text: item.Remediation},
-				HelpURI:          "https://authlint.dev/rules",
+				HelpURI:          "https://authlint.dev/rules#" + item.RuleID,
 			})
 			seen[item.RuleID] = struct{}{}
 		}
