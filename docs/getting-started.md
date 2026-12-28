@@ -13,6 +13,13 @@ Download the archive for your operating system from the [latest GitHub
 release](https://github.com/authlint/authlint/releases), verify it with
 `checksums.txt`, and place the `authlint` binary on your `PATH`.
 
+Go users can install the pinned CLI directly:
+
+```sh
+go install github.com/authlint/authlint/cmd/authlint@v0.9.4
+authlint --version
+```
+
 After installation, see the complete command map with:
 
 ```sh
