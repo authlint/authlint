@@ -9,6 +9,24 @@ AuthLint welcomes focused contributions that improve security, correctness, usab
 3. Keep changes narrow and include tests and documentation when behavior changes.
 4. Do not include real tokens, private keys, credentials, or sensitive customer data in issues or pull requests.
 
+## Good first contributions
+
+You do not need access to a production identity provider to contribute. The
+most useful first changes are deterministic and reviewable:
+
+- add a sanitized provider-shaped JWT or JWKS fixture under
+  `internal/jwtcheck/testdata/providers/`;
+- improve a command example or failure explanation in `docs/`;
+- add a regression test for an existing rule in the matching `internal/*check`
+  package; or
+- try the CLI in a local or CI workflow and report the setup friction through
+  the [adoption feedback form](https://github.com/authlint/authlint/issues/new?template=adoption_feedback.yml).
+
+For a new rule, open an issue first so the diagnostic ID, severity, and scope
+can be discussed before implementation. Keep the first pull request narrow:
+one user problem, one testable behavior, and the documentation needed to use
+it.
+
 ## A focused development loop
 
 Clone the repository, run the full Go checks, and build the CLI before changing
