@@ -200,6 +200,8 @@ Use AuthLint in a pull request with the first-party action:
 
 The action runs locally on the GitHub runner, verifies the release checksum,
 and can produce a SARIF report for code scanning. See [CI usage](docs/ci.md).
+The composite Action currently supports Linux and macOS runners; Windows
+archives are available for direct CLI use.
 
 AuthLint is published in the [GitHub Actions
 Marketplace](https://github.com/marketplace/actions/authlint). The repository
