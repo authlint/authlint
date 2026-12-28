@@ -29,25 +29,20 @@ it.
 
 ## A focused development loop
 
-Clone the repository, run the full Go checks, and build the CLI before changing
-behavior:
+Clone the repository, run the canonical checks, and build the CLI before
+changing behavior:
 
 ```sh
 git clone https://github.com/authlint/authlint.git
 cd authlint
-go test ./...
-go vet ./...
-mkdir -p bin
-go build -o bin/authlint ./cmd/authlint
+make check
 ```
 
 For a local policy check, use the credential-free fixture so development never
 depends on a real identity provider:
 
 ```sh
-bin/authlint \
-  --token-file ./examples/invalid-none.jwt \
-  --config ./examples/demo-policy.json
+make demo
 ```
 
 The fixture is expected to report `JWT005` and exit with status `2`.
@@ -75,11 +70,13 @@ Before requesting review:
 
 ```sh
 gofmt -w .
-go test ./...
-go vet ./...
-go build ./cmd/authlint
+make check
 git diff --check
 ```
+
+Use `make race` when a change touches concurrent or network-bound code. The
+race target may need permission to bind ephemeral local test ports in restricted
+environments.
 
 Then confirm that the pull request explains the user problem, the security or
 privacy implications, the affected exit codes and output formats, and any
