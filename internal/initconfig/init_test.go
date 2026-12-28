@@ -71,3 +71,25 @@ func TestRunRefusesToOverwriteWithoutForce(t *testing.T) {
 		t.Fatalf("overwrite error = %q", stderr.String())
 	}
 }
+
+func TestRunInteractiveUsesPromptedValuesAndDefaults(t *testing.T) {
+	outputPath := filepath.Join(t.TempDir(), "authlint.json")
+	input := bytes.NewBufferString("https://issuer.example.com/\napi\n./jwks.json\n\n\n")
+	var stdout, stderr bytes.Buffer
+
+	status := Run([]string{"--output", outputPath}, input, &stdout, &stderr)
+	if status != exitcode.Success {
+		t.Fatalf("Run() status = %d, stderr = %q", status, stderr.String())
+	}
+
+	got, err := config.Load(outputPath)
+	if err != nil {
+		t.Fatalf("config.Load() error = %v", err)
+	}
+	if got.Issuer != "https://issuer.example.com/" || len(got.Audiences) != 1 || got.Audiences[0] != "api" {
+		t.Fatalf("prompted values = %#v", got)
+	}
+	if got.JWKSFile != "./jwks.json" || got.ClockSkewSec != 30 || len(got.AllowedAlgs) != 1 || got.AllowedAlgs[0] != "RS256" {
+		t.Fatalf("default values = %#v", got)
+	}
+}
