@@ -9,6 +9,64 @@ AuthLint welcomes focused contributions that improve security, correctness, usab
 3. Keep changes narrow and include tests and documentation when behavior changes.
 4. Do not include real tokens, private keys, credentials, or sensitive customer data in issues or pull requests.
 
+## A focused development loop
+
+Clone the repository, run the full Go checks, and build the CLI before changing
+behavior:
+
+```sh
+git clone https://github.com/authlint/authlint.git
+cd authlint
+go test ./...
+go vet ./...
+go build ./cmd/authlint
+```
+
+For a local policy check, use the credential-free fixture so development never
+depends on a real identity provider:
+
+```sh
+bin/authlint \
+  --token-file ./examples/invalid-none.jwt \
+  --config ./examples/demo-policy.json
+```
+
+The fixture is expected to report `JWT005` and exit with status `2`.
+
+## Choosing the right change
+
+- A rule or validation behavior belongs in the relevant `internal/*check`
+  package, with a focused test and a stable finding ID.
+- A CLI behavior belongs in `cmd/authlint`, with an exit-code and output test
+  when the user-visible contract changes.
+- A policy or schema change should update the matching example, documentation,
+  rule catalog, and compatibility notes.
+- An architectural, security-model, or compatibility decision should add a
+  sequential ADR under [`decisions/`](decisions/).
+- A documentation-only change should include a command or example when that
+  makes the behavior easier to verify.
+
+Keep the implementation explicit. Avoid adding a framework integration or a
+new abstraction when a cohesive package and a small test provide the same
+result.
+
+## Pull request checklist
+
+Before requesting review:
+
+```sh
+gofmt -w .
+go test ./...
+go vet ./...
+go build ./cmd/authlint
+git diff --check
+```
+
+Then confirm that the pull request explains the user problem, the security or
+privacy implications, the affected exit codes and output formats, and any
+follow-up work that is intentionally out of scope. Never use real tokens or
+private keys in fixtures, screenshots, logs, or test data.
+
 ## Development expectations
 
 - Use the Go version declared in `go.mod`.

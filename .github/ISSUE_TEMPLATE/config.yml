@@ -6,3 +6,6 @@ contact_links:
   - name: Documentation and rule catalog
     url: https://authlint.dev/rules
     about: Check the public rule catalog before opening a duplicate issue.
+  - name: AuthLint FAQ
+    url: https://authlint.dev/faq
+    about: Find answers about scope, CI behavior, policies, and safe token handling.

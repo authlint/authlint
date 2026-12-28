@@ -1,0 +1,38 @@
+name: Usage question
+description: Ask how to use AuthLint or understand a documented result.
+title: "question: "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please check the quickstart, FAQ, and rule catalog first. Never include
+        real JWTs, private keys, client secrets, or production tenant details.
+  - type: input
+    id: version
+    attributes:
+      label: AuthLint version
+      placeholder: v0.9.4
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the identity policy or CI workflow in general terms.
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized-example
+    attributes:
+      label: Sanitized command or configuration shape
+      description: Remove all tokens, credentials, private keys, and tenant identifiers.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
