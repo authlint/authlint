@@ -9,4 +9,7 @@ Before a release:
 5. Build and test supported platform artifacts.
 6. Tag the release only after the working tree and generated artifacts are reviewed.
 
-The v0.1 release should be conservative. Security correctness and predictable CI behavior are release blockers.
+The v1.0 release should be conservative. Security correctness, predictable CI
+behavior, reproducible artifacts, and compatibility evidence are release
+blockers. See `docs/stability.md` and `decisions/0014-v1-stability-contract.md`
+for the current release gate.
