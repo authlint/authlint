@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - First-run build examples now create the `bin/` directory and use the same
   binary path in documentation and contribution instructions.
 - `authlint init` now emits the JWT policy `$schema` URL for editor completion.
+- The repository's pre-commit example now uses the current v0.9.5 release.
 
 ## [0.9.5] - 2026-12-28
 
