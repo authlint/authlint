@@ -11,6 +11,16 @@ AuthLint is a fast, framework-agnostic developer tool for finding authentication
 
 AuthLint is a local-first CLI: it reads an identity artifact and an explicit policy, prints an actionable finding, and returns a stable exit code for automation. No account, hosted service, or framework integration is required.
 
+```text
+✗ JWT005 Unsecured algorithm is forbidden
+  What: The token uses alg=none.
+  Why:  An unsigned token provides no proof of who issued it or whether it was modified.
+  Fix:  Use a supported signing algorithm and configure its verification key.
+
+$ echo $?
+2
+```
+
 ## One-minute quickstart
 
 Run the built-in, credential-free fixture to see the complete feedback loop:
