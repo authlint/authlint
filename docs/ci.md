@@ -11,6 +11,20 @@ AuthLint is intended to run locally and in CI. The CLI exit-code contract is:
 
 The repository's CI verifies formatting, tests, vet, and CLI compilation.
 
+## Cost and execution model
+
+AuthLint is a local CLI and does not require an AuthLint account, hosted API,
+API key, or paid identity service. The first-party action downloads a pinned
+release binary onto the runner that already belongs to your GitHub workflow;
+AuthLint does not receive your token or policy.
+
+GitHub Actions usage remains governed by the repository's existing GitHub plan.
+To keep usage predictable, run checks on the pull-request and default-branch
+events that matter, use local pre-commit hooks for fast feedback, and avoid
+scheduled workflows unless the policy or provider metadata actually needs one.
+If you do not use GitHub code scanning, keep the JSON or terminal result and
+omit the SARIF upload step.
+
 ## GitHub Action and SARIF
 
 AuthLint provides a first-party GitHub Action for Linux and macOS runners:
