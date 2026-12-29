@@ -13,7 +13,21 @@ import (
 func JSON(w io.Writer, findings []finding.Finding) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
-	return encoder.Encode(findings)
+	results := make([]jsonFinding, 0, len(findings))
+	for _, item := range findings {
+		results = append(results, jsonFinding{
+			Finding:          item,
+			DocumentationURL: "https://authlint.dev/rules#" + item.RuleID,
+		})
+	}
+	return encoder.Encode(results)
+}
+
+// jsonFinding adds a stable link to the public rule catalog without changing
+// the internal finding model used by validators.
+type jsonFinding struct {
+	finding.Finding
+	DocumentationURL string `json:"documentation_url"`
 }
 
 // JSONValue writes a structured non-finding result using the same stable JSON

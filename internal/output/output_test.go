@@ -51,3 +51,21 @@ func TestSARIFFileWritesActionableReportWithoutToken(t *testing.T) {
 		t.Fatal("SARIF must not contain token material")
 	}
 }
+
+func TestJSONIncludesRuleDocumentationURL(t *testing.T) {
+	var output bytes.Buffer
+	findings := []finding.Finding{{RuleID: "JWT005", Severity: finding.SeverityFailure, Title: "Unsecured algorithm is forbidden"}}
+	if err := JSON(&output, findings); err != nil {
+		t.Fatal(err)
+	}
+	var results []struct {
+		RuleID           string `json:"rule_id"`
+		DocumentationURL string `json:"documentation_url"`
+	}
+	if err := json.Unmarshal(output.Bytes(), &results); err != nil {
+		t.Fatal(err)
+	}
+	if len(results) != 1 || results[0].RuleID != "JWT005" || results[0].DocumentationURL != "https://authlint.dev/rules#JWT005" {
+		t.Fatalf("unexpected JSON documentation link: %+v", results)
+	}
+}

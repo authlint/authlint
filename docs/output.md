@@ -23,3 +23,8 @@ generic `authlint-identity` artifact location because they describe token or
 policy decisions rather than source-code spans. AuthLint keeps its normal
 exit-code behavior when producing SARIF: `0` for no findings, `1` for warnings,
 `2` for failures, and `3` for configuration or runtime errors.
+
+JSON findings contain the same actionable fields as terminal output and add a
+`documentation_url` field pointing to the matching rule in the public catalog.
+The URL is derived from the stable `rule_id`, so scripts can preserve their
+existing parsing while linking a finding to remediation guidance.
