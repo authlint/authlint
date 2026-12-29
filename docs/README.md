@@ -2,7 +2,7 @@
 
 This directory contains user-facing documentation that is too detailed for the root README.
 
-## Planned documentation
+## Documentation map
 
 - `getting-started.md` — installation and first validation
 - `configuration.md` — configuration reference and secure defaults
