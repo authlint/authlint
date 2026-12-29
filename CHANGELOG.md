@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- JSON findings now include a `documentation_url` that deep-links to the
+  matching public rule-catalog entry.
+- Release verification now runs the Go race detector before building archives.
+- Added a GitHub Actions JWT-validation guide and linked it from the repository
+  onboarding resources.
 - Canonical JWT, OAuth, authorization, and session examples now include their
   JSON Schema URLs for editor completion and typo detection.
 - First-run build examples now create the `bin/` directory and use the same
