@@ -29,13 +29,15 @@ The deterministic suite currently covers:
 
 - RSA `RS256` provider-shaped keys with `alg`, `use`, and `kid` metadata;
 - EC `ES256` provider-shaped keys;
-- selecting the correct key from a multi-key JWKS during rotation; and
+- selecting the correct key from a multi-key JWKS during rotation, including
+  an RSA `RS256` to EC `ES384` migration, and rejecting unknown or incompatible
+  key IDs; and
 - malformed, expired, missing-claim, issuer, audience, and algorithm cases.
 
 Sanitized provider-shaped JWKS fixtures live under
 `internal/jwtcheck/testdata/providers/`. They cover RSA rotation metadata,
-optional certificate-chain fields, and an EC P-256 key without containing
-private keys, live tokens, or tenant data.
+optional certificate-chain fields, EC P-256 and P-384 keys, and a mixed RSA/EC
+rotation shape, without containing private keys, live tokens, or tenant data.
 
 A live provider result should become a deterministic regression test only after
 the behavior is reduced to a sanitized fixture or a reproducible key/JWT test.

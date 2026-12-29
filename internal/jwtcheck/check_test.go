@@ -180,6 +180,99 @@ func TestLoadKeysParsesSanitizedProviderFixtures(t *testing.T) {
 	}
 }
 
+func TestValidateProviderShapedMixedAlgorithmRotation(t *testing.T) {
+	const fixture = "testdata/providers/mixed-rsa-ec-rotation/jwks.json"
+	const previousKID = "rotation-rsa-previous"
+	const currentKID = "rotation-ec-current"
+
+	// The committed fixture contains public synthetic keys only. Check its
+	// actual curves and key IDs before substituting a freshly generated public
+	// key for the successful signature test.
+	keys, err := loadKeys(config.Config{JWKSFile: fixture})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(keys) != 2 {
+		t.Fatalf("got %d keys, want 2", len(keys))
+	}
+	if _, ok := keys[previousKID].(*rsa.PublicKey); !ok {
+		t.Fatal("previous key is not RSA")
+	}
+	current, ok := keys[currentKID].(*ecdsa.PublicKey)
+	if !ok || current.Curve != elliptic.P384() || !current.Curve.IsOnCurve(current.X, current.Y) {
+		t.Fatal("current key is not a valid P-384 public key")
+	}
+
+	key, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(fixture)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var set struct {
+		Keys []map[string]string `json:"keys"`
+	}
+	if err := json.Unmarshal(data, &set); err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range set.Keys {
+		if entry["kid"] == currentKID {
+			entry["x"] = base64.RawURLEncoding.EncodeToString(key.PublicKey.X.FillBytes(make([]byte, 48)))
+			entry["y"] = base64.RawURLEncoding.EncodeToString(key.PublicKey.Y.FillBytes(make([]byte, 48)))
+		}
+	}
+	data, err = json.Marshal(set)
+	if err != nil {
+		t.Fatal(err)
+	}
+	jwksPath := filepath.Join(t.TempDir(), "jwks.json")
+	if err := os.WriteFile(jwksPath, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+
+	cfg := config.Config{
+		Issuer:      "https://issuer.example",
+		Audiences:   []string{"authlint"},
+		JWKSFile:    jwksPath,
+		AllowedAlgs: []string{"RS256", "ES384"},
+		Required:    config.RequiredClaims{Expiration: true},
+	}
+	cases := []struct {
+		name, kid, want string
+	}{
+		{name: "current EC key", kid: currentKID},
+		{name: "previous RSA key cannot verify EC signature", kid: previousKID, want: "JWT002"},
+		{name: "unknown key is not accepted", kid: "rotation-unknown", want: "JWT012"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			token := jwt.NewWithClaims(jwt.SigningMethodES384, jwt.MapClaims{
+				"iss": cfg.Issuer,
+				"aud": cfg.Audiences[0],
+				"exp": time.Now().Add(time.Hour).Unix(),
+			})
+			token.Header["kid"] = tc.kid
+			encoded, err := token.SignedString(key)
+			if err != nil {
+				t.Fatal(err)
+			}
+			findings, err := Validate(encoded, cfg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tc.want == "" {
+				if len(findings) != 0 {
+					t.Fatalf("unexpected findings: %+v", findings)
+				}
+			} else if len(findings) != 1 || findings[0].RuleID != tc.want || findings[0].Severity != finding.SeverityFailure {
+				t.Fatalf("expected failure %s, got %+v", tc.want, findings)
+			}
+		})
+	}
+}
+
 func TestLoadKeysRejectsJWKSRedirects(t *testing.T) {
 	var targetRequests atomic.Int32
 	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
